@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from './api.js'
 import { t } from './lang.js'
 import { Report } from './Report.jsx'
-import { BenefitsPanel, ProgressPanel, Blobs } from './Art.jsx'
+import { OrbitPanel, RocketPanel, Blobs } from './Art.jsx'
 
 const SECTION_INFO = {
   Orientation: ['🧭', 'How you like to work', 'நீ எப்படி வேலை செய்ய விரும்புகிறாய்'],
@@ -37,8 +37,12 @@ export function QuizPage({ onClose, lang, setLang }) {
   const [busyLoad, setBusyLoad] = useState(false)
   const ta = lang === 'ta'
 
-  // the home page locks scrolling on <html>/<body>; this page must scroll
-  useEffect(() => { document.documentElement.classList.add('apage-on'); return () => document.documentElement.classList.remove('apage-on') }, [])
+  // intro + questions fit the screen without page scroll; only the report scrolls
+  useEffect(() => {
+    const el = document.documentElement
+    el.classList.remove('apage-on', 'apage-fit'); el.classList.add(stage === 'done' ? 'apage-on' : 'apage-fit')
+    return () => el.classList.remove('apage-on', 'apage-fit')
+  }, [stage])
   useEffect(() => { window.scrollTo(0, 0) }, [stage, i])
   useEffect(() => { if (stage === 'ask') save({ prof, i, ans }) }, [stage, prof, i, ans])
 
@@ -75,7 +79,7 @@ export function QuizPage({ onClose, lang, setLang }) {
   const side = stage === 'ask' || stage === 'intro'
 
   return (
-    <div className="apage">
+    <div className={'apage' + (stage === 'done' ? '' : ' fit')}>
       <header className="abar no-print">
         <button className="abtn" onClick={onClose}>← {t('முகப்புக்குத் திரும்பு', 'Back to home')}</button>
         <div className="abrand"><img src="/logo.png" alt="" width="34" height="35" /><b>{t('தொழில் மதிப்பீடு', 'Career Assessment')}</b></div>
@@ -86,7 +90,7 @@ export function QuizPage({ onClose, lang, setLang }) {
       </header>
 
       <div className={'alayout' + (side ? ' withside' : '')}>
-        {side && <aside className="aside"><BenefitsPanel ta={ta} /></aside>}
+        {side && <aside className="aside"><OrbitPanel /></aside>}
 
         <main className={'amain' + (stage === 'done' ? ' wide' : '')}>
           {err && <div className="err" role="alert">⚠ {err}</div>}
@@ -100,7 +104,6 @@ export function QuizPage({ onClose, lang, setLang }) {
                   <h1>{t('உனக்குப் பொருந்தும் தொழில்களைக் கண்டுபிடி', 'Find the careers that fit you')}</h1>
                   <p className="alead">{t('சரி, தவறு இல்லாத கேள்விகள். முடிவில் உனக்கான தொழில் அறிக்கை கிடைக்கும்.', 'Simple questions with no right or wrong answers. At the end you get your personal career report.')}</p>
                 </div>
-                <img src="/hero.jpg" alt="" className="ahero-img" />
               </div>
               <div className="asteps">
                 {['Orientation', 'Interest', 'Personality', 'Aptitude'].map((s) => <div key={s}><span>{SECTION_INFO[s][0]}</span><b>{ta ? SECTION_INFO[s][2] : s}</b><small>{ta ? '' : SECTION_INFO[s][1]}</small></div>)}
@@ -139,7 +142,7 @@ export function QuizPage({ onClose, lang, setLang }) {
           {stage === 'done' && rep && <Report rep={rep} onRetake={restart} onHome={onClose} />}
         </main>
 
-        {side && <aside className="aside"><ProgressPanel ta={ta} sections={sections.length ? sections.map((k) => ({ key: k, label: ta ? SECTION_INFO[k][2] : k })) : ['Orientation', 'Interest', 'Personality', 'Aptitude'].map((k) => ({ key: k, label: ta ? SECTION_INFO[k][2] : k }))} secIdx={stage === 'ask' ? secIdx : -1} answered={answered} total={total} tip={stage === 'ask' && q ? TIPS[q.section][ta ? 1 : 0] : t('உன் எதிர்காலம் ஒரு சிறிய படியில் தொடங்குகிறது.', 'Your future starts with one small step.')} /></aside>}
+        {side && <aside className="aside"><RocketPanel pct={(answered / total) * 100} /></aside>}
       </div>
     </div>
   )

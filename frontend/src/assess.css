@@ -11,24 +11,20 @@ html.apage-on body{background:#F4F6FF}
 .alang{min-height:38px;padding:0 14px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;font-size:14px}.alang:hover{background:var(--pri)}
 .alayout{display:block;max-width:1500px;margin:0 auto}
 .alayout.withside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,760px) minmax(0,1fr);gap:22px;padding:0 22px;align-items:start}
-.alayout.withside .aside{display:block}.aside{display:none;margin-top:28px}
+.alayout.withside .aside{display:block}.aside{display:none}
 @media(max-width:1100px){.alayout.withside{display:block;padding:0}.alayout.withside .aside{display:none}}
 .amain{max-width:760px;margin:0 auto;padding:28px 16px 60px;width:100%}.amain.wide{max-width:1080px}
 .withside .amain{padding-left:0;padding-right:0}
 
-/* ===== side panels (plain, professional) ===== */
-.sp{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 26px rgba(49,46,129,.08)}
-.sp h4{color:var(--pri);font-size:16px;margin:0 0 12px;padding:0}
-.sp-photo{width:100%;border-radius:14px;display:block;margin-bottom:16px}
-.sp-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}.sp-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--txt);line-height:1.35}
-.sp-list li span,.sp-steps li span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
-.sp-list li span{background:#D1FAE5;color:#047857}
-.sp-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
-.sp-ring{display:grid;justify-items:center;gap:2px;margin-bottom:12px}.sp-ring small{color:var(--mut);font-weight:600}
-.sp-steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}.sp-steps li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mut);padding:8px 10px;border-radius:12px}
-.sp-steps li span{background:#F1F5F9;color:var(--mut)}.sp-steps li.on{background:var(--pale);color:var(--pri)}.sp-steps li.on span{background:var(--acc);color:#fff}
-.sp-steps li.done{color:#047857}.sp-steps li.done span{background:#D1FAE5;color:#047857}
-.sp-tip{margin-top:14px;padding:12px;background:#FFFBEB;border-radius:12px;font-size:13.5px;font-weight:600;color:#92400E;line-height:1.4}
+/* ===== side animation panels (no text) ===== */
+.sa{height:100%;border-radius:26px;overflow:hidden;border:3px solid #fff;box-shadow:0 18px 44px rgba(49,46,129,.28)}.sa svg{width:100%;height:100%;display:block}
+.twk{animation:twinkle 3s ease-in-out infinite}@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.glow{animation:pulse 5s ease-in-out infinite;transform-origin:150px 320px}.sa .pulse{animation:ping 3s ease-out infinite;transform-origin:150px 320px}
+@keyframes ping{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.rocket{transition:transform 1.2s cubic-bezier(.3,.9,.3,1)}.wob{animation:wob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wob{0%,100%{transform:translate(-2px,0) rotate(-2deg)}50%{transform:translate(2px,-5px) rotate(2deg)}}
+.flame{animation:flame .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}@keyframes flame{from{transform:scaleY(.7)}to{transform:scaleY(1.25)}}
+.trail{animation:dashmove 1s linear infinite}
 .blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.blobs i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;animation:drift 10s ease-in-out infinite alternate}
 .blobs i:nth-child(1){width:220px;height:220px;background:#A5B4FC;right:-40px;top:-60px}.blobs i:nth-child(2){width:160px;height:160px;background:#F9A8D4;left:-30px;bottom:-40px;animation-delay:-3s}.blobs i:nth-child(3){width:120px;height:120px;background:#FDE68A;right:30%;bottom:-30px;animation-delay:-6s}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(4deg)}}
@@ -125,3 +121,18 @@ html.apage-on body{background:#F4F6FF}
 .rfoot{display:flex;gap:10px;justify-content:center;margin:24px 0 10px;flex-wrap:wrap}
 @media print{.abar,.no-print,.aside,.rfloat{display:none!important}html.apage-on,html.apage-on body{overflow:visible!important}.apage{background:#fff}.alayout{display:block!important}.amain.wide{max-width:none;padding:0}
 .reveal{opacity:1!important;transform:none!important}.rsec,.ccard,.rcard{break-inside:avoid;box-shadow:none}.ccard{break-inside:auto}.report *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}}
+
+/* intro + questions fit the screen (no page scroll); only the report scrolls */
+html.apage-fit,html.apage-fit body{height:100%;overflow:hidden!important}
+.apage.fit{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.apage.fit .alayout{flex:1;min-height:0;width:100%}
+.apage.fit .alayout.withside{align-items:stretch;padding-top:16px;padding-bottom:16px}
+.apage.fit .aside{min-height:0;margin:0;height:100%}
+.apage.fit .amain{padding:0;max-height:100%;overflow-y:auto;align-self:center}
+.apage.fit .acard{padding:clamp(18px,3vh,32px)}
+.apage.fit .acard h1{font-size:clamp(22px,3.4vh,34px)}.apage.fit .ahero{margin-bottom:clamp(8px,1.6vh,18px)}
+.apage.fit .asteps{margin-bottom:clamp(8px,1.8vh,20px)}.apage.fit .asteps div{padding:clamp(6px,1.2vh,12px) 8px}.apage.fit .asteps span{font-size:clamp(20px,3vh,26px)}
+.apage.fit .aq{min-height:0}
+@media(max-height:820px){.apage.fit .asteps small,.apage.fit .alead{display:none}}
+@media(max-height:700px){.apage.fit .asteps{display:none}}
+.ahero{grid-template-columns:1fr}
