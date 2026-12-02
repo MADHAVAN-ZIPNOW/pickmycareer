@@ -18,15 +18,15 @@ function Ring({ pct, size = 84, color, label }) {
 }
 
 function Radar({ items }) {
-  const n = items.length, R = 108, cx = 170, cy = 150
+  const n = items.length, R = 98, cx = 200, cy = 150
   const pt = (i, v) => { const a = (Math.PI * 2 * i) / n - Math.PI / 2; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v] }
   return (
-    <svg viewBox="0 0 340 300" className="radar" role="img" aria-label="Aptitude radar chart">
+    <svg viewBox="0 0 400 300" className="radar" role="img" aria-label="Aptitude radar chart">
       {[0.25, 0.5, 0.75, 1].map((g) => <polygon key={g} points={items.map((_, i) => pt(i, g).join(',')).join(' ')} fill="none" stroke="#E2E8F0" />)}
       {items.map((_, i) => <line key={i} x1={cx} y1={cy} x2={pt(i, 1)[0]} y2={pt(i, 1)[1]} stroke="#E2E8F0" />)}
       <polygon points={items.map((it, i) => pt(i, it.pct / 100).join(',')).join(' ')} fill="rgba(99,102,241,.28)" stroke="#6366F1" strokeWidth="2.5" className="radar-poly" />
       {items.map((it, i) => { const [x, y] = pt(i, it.pct / 100); return <circle key={i} cx={x} cy={y} r="4" fill="#6366F1" /> })}
-      {items.map((it, i) => { const [x, y] = pt(i, 1.22); return <text key={i} x={x} y={y} fontSize="10.5" fontWeight="600" fill="#475569" textAnchor={x < cx - 8 ? 'end' : x > cx + 8 ? 'start' : 'middle'} dominantBaseline="central">{it.short}</text> })}
+      {items.map((it, i) => { const [x, y] = pt(i, 1.2); return <text key={i} x={x} y={y} fontSize="10.5" fontWeight="600" fill="#475569" textAnchor={x < cx - 8 ? 'end' : x > cx + 8 ? 'start' : 'middle'} dominantBaseline="central">{it.short}</text> })}
     </svg>
   )
 }
@@ -54,47 +54,57 @@ function Career({ c, i }) {
         <div className="cscore"><Ring pct={c.score} size={66} color="#fff" label={c.score + '%'} /></div>
       </header>
       <div className="cbody">
-        <span className={'fitpill ' + FIT_CLASS[c.stream_fit.key]}>{c.stream_fit.fit}</span>
-
-        <h5>Why this fits you</h5><List items={c.why} />
+        <div className="ctop">
+          <div className="cside">
+            <span className={'fitpill ' + FIT_CLASS[c.stream_fit.key]}>{c.stream_fit.fit}</span>
+            <h5>Why this fits you</h5><List items={c.why} />
+            <h5>Stream compatibility</h5><p>{c.stream_fit.text}</p>
+            <div className="step"><b>🚶 Next step:</b> {c.step}</div>
+          </div>
+          <div className="cside">
+            <div className="diff">
+              <h5>🧭 How is this different from similar careers?</h5>
+              <p><b>{c.name}</b> {c.related.this}.</p>
+              {c.related.others.map((o) => <p key={o.name}><b>{o.name}</b> {o.what}.</p>)}
+            </div>
+            <dl>
+              <dt>Required subjects</dt><dd>{c.stream}</dd>
+              <dt>Main skills</dt><dd>{c.skills}</dd>
+              <dt>Education path in India</dt><dd>{c.path}</dd>
+              <dt>Work style</dt><dd>{c.style}</dd>
+              <dt>Career growth reality</dt><dd>{c.growth}</dd>
+            </dl>
+          </div>
+        </div>
 
         <div className="evid">
           <h5>🔎 Answer Evidence</h5>
-          <p className="ev-h"><b>Career:</b> {c.name}<br /><b>Match Score:</b> {c.score}%</p>
+          <p className="ev-h"><b>Career:</b> {c.name} &nbsp;·&nbsp; <b>Match Score:</b> {c.score}%</p>
           <p className="ev-t">Answers that support this career:</p>
-          {ev.answers.map((a, k) => (
-            <ul className="ev-l" key={k}>
-              <li><b>Question:</b> {a.question}</li>
-              <li><b>Student answer:</b> {a.answer}</li>
-              <li><b>Why it supports this career:</b> {a.why}</li>
-            </ul>))}
-          <p className="ev-t">Strengths that support this career:</p>
-          {ev.strengths.length ? ev.strengths.map((s, k) => (
-            <ul className="ev-l" key={k}><li><b>{s.name}:</b> {s.pct}%</li><li><b>Why it matters:</b> {s.why}</li></ul>))
-            : <p className="rsm">None of this career’s main skills are strong yet. See “skills to build” below.</p>}
-          {ev.to_build.length > 0 && <p className="rsm"><b>Skills to build:</b> {ev.to_build.map((s) => `${s.name} (${s.pct}%) – ${s.tip}`).join('; ')}.</p>}
-          <p className="ev-t">Personality traits that support this career:</p>
-          {ev.traits.length ? ev.traits.map((s, k) => (
-            <ul className="ev-l" key={k}><li><b>{s.name}:</b> {s.level}</li><li><b>Why it matters:</b> {s.why}</li></ul>))
-            : <p className="rsm">Your traits are still developing for this career. That is fine; they can grow with practice.</p>}
+          <div className="ev-row">
+            {ev.answers.map((a, k) => (
+              <ul className="ev-l" key={k}>
+                <li><b>Question:</b> {a.question}</li>
+                <li><b>Student answer:</b> {a.answer}</li>
+                <li><b>Why it supports this career:</b> {a.why}</li>
+              </ul>))}
+          </div>
+          <div className="ev-row2">
+            <div>
+              <p className="ev-t">Strengths that support this career:</p>
+              {ev.strengths.length ? ev.strengths.map((s, k) => (
+                <ul className="ev-l" key={k}><li><b>{s.name}:</b> {s.pct}%</li><li><b>Why it matters:</b> {s.why}</li></ul>))
+                : <p className="rsm">None of this career’s main skills are strong yet. See “skills to build” below.</p>}
+              {ev.to_build.length > 0 && <p className="rsm"><b>Skills to build:</b> {ev.to_build.map((s) => `${s.name} (${s.pct}%) – ${s.tip}`).join('; ')}.</p>}
+            </div>
+            <div>
+              <p className="ev-t">Personality traits that support this career:</p>
+              {ev.traits.length ? ev.traits.map((s, k) => (
+                <ul className="ev-l" key={k}><li><b>{s.name}:</b> {s.level}</li><li><b>Why it matters:</b> {s.why}</li></ul>))
+                : <p className="rsm">Your traits are still developing for this career. That is fine; they can grow with practice.</p>}
+            </div>
+          </div>
         </div>
-
-        <h5>Stream compatibility</h5><p>{c.stream_fit.text}</p>
-
-        <div className="diff">
-          <h5>🧭 How is this different from similar careers?</h5>
-          <p><b>{c.name}</b> {c.related.this}.</p>
-          {c.related.others.map((o) => <p key={o.name}><b>{o.name}</b> {o.what}.</p>)}
-        </div>
-
-        <dl>
-          <dt>Required subjects</dt><dd>{c.stream}</dd>
-          <dt>Main skills</dt><dd>{c.skills}</dd>
-          <dt>Education path in India</dt><dd>{c.path}</dd>
-          <dt>Work style</dt><dd>{c.style}</dd>
-          <dt>Career growth reality</dt><dd>{c.growth}</dd>
-        </dl>
-        <div className="step"><b>🚶 Next step:</b> {c.step}</div>
       </div>
     </article>
   )
@@ -154,14 +164,14 @@ export function Report({ rep, onRetake, onHome }) {
         <h4>The answers behind your top areas</h4>
         <div className="rgrid3">{s.interest.areas.map((a) => <div className="rcard" key={a.name}><b>{a.name} · {a.pct}%</b>
           {a.answers.length ? <ul className="rl">{a.answers.map((e, i) => <Quote key={i} e={e} />)}</ul> : <p className="rsm">Built from many small answers.</p>}</div>)}</div>
-        <List items={s.interest.orientation} />
+        <div className="rchips">{s.interest.orientation.map((x) => <span key={x}>{x}</span>)}</div>
       </Sec>
 
       <Sec id="4" n="4" icon="🧩" title="Your Personality Profile" sub="How you work, decide, handle pressure, lead and prefer to work">
         <List items={s.personality.summary} />
         <div className="rgrid2">{s.personality.bars.map((p) => (
           <div className="rpers" key={p.label}><div className="rpers-h"><b>{p.label}</b><span>{p.level}</span></div>
-            <div className="slider"><i style={{ left: `calc(${p.pct}% - 7px)`, background: tone(p.pct) }} /></div><p>{p.text}</p></div>))}</div>
+            <div className="slider"><i style={{ left: `calc(${p.pct}% - 7px)`, background: tone(p.pct) }} /></div><div className="poles"><span>Low</span><span>High</span></div>{p.level !== 'Balanced' && <p>{p.text}</p>}</div>))}</div>
       </Sec>
 
       <Sec id="5" n="5" icon="🎯" title="Your Aptitude Profile" sub="Based on how you rated yourself. Skills can improve with practice.">
@@ -174,13 +184,13 @@ export function Report({ rep, onRetake, onHome }) {
       <Sec id="6" n="6" icon="🧭" title="Stream + Career Fitment" sub={'Your stream: ' + s.streamfit.stream}>
         <p>{s.streamfit.text}</p>
         {s.streamfit.chosen ? (
-          <div className="rgrid3">
+          <div className="rgrid3 top">
             <div className="rcard green"><b>✅ Careers that match your stream</b><List items={s.streamfit.match.map((c) => `${c.name} (${c.score}%)`)} /></div>
             <div className="rcard amber"><b>↔ Cross-stream careers that are possible</b><List items={s.streamfit.cross.map((c) => `${c.name} (${c.score}%)`)} /></div>
             <div className="rcard rose"><b>🔧 Careers that need a bridge route</b>{s.streamfit.bridge.map((c) => <p key={c.name}><b>{c.name} ({c.score}%)</b><br /><span className="rsm">{c.route}</span></p>)}</div>
           </div>
         ) : (
-          <div className="rgrid3">{s.streamfit.directions.map((d) => <div className="rcard" key={d.label}><b>{d.label} · {d.avg}%</b><List items={d.careers} /><p className="rsm">{d.why}</p><p className="rsm">{d.explore}</p></div>)}</div>
+          <div className="rgrid3 top">{s.streamfit.directions.map((d) => <div className="rcard" key={d.label}><b>{d.label} · {d.avg}%</b><List items={d.careers} /><p className="rsm">{d.why}</p><p className="rsm">{d.explore}</p></div>)}</div>
         )}
       </Sec>
 

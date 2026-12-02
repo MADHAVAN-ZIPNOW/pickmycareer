@@ -100,8 +100,6 @@ def _evidence(c, pct, ans, qs, ranked):
 
 def _why_lines(c, ev, pct):
     lines = [f"You showed interest in {CLUSTERS[c['cluster']]} ({c['interest']}%), the field this career belongs to."]
-    for a in ev["answers"][:2]:
-        lines.append(f"You answered “{a['question'].rstrip('?')}” with: {a['answer']}.")
     if ev["strengths"]:
         s = ev["strengths"][:2]
         lines.append("Your " + " and ".join(f"{x['name'].lower()} score is {x['pct']}%" for x in s) + ".")

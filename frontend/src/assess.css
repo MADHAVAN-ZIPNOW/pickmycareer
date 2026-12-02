@@ -213,3 +213,28 @@ html.apage-fit,html.apage-fit body{height:100%;overflow:hidden!important}
   .rapt{gap:10px}.radar{max-width:300px}
   .rfoot{margin:14px 0 6px}
 }
+
+/* ===== report layout tidy-up: aligned columns, no stretched gaps ===== */
+.radar-poly{transform-origin:200px 150px}.radar{max-width:380px}
+.rgrid3.top,.rgrid2.top{align-items:start}
+.rgrid-c{grid-template-columns:1fr}
+.cbody{display:grid;grid-template-columns:1fr;gap:0 24px;align-items:start}
+.cl,.cr{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fitpill{align-self:flex-start}
+@media(min-width:900px){.cbody{grid-template-columns:1.1fr 1fr;padding:12px 22px 22px}.cr{padding-top:6px}}
+@media(min-width:761px){.rb{grid-template-columns:250px 1fr 44px}.rb span{white-space:nowrap}}
+.rchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rchips span{background:var(--pale);color:var(--pri);border-radius:99px;padding:5px 14px;font-weight:600;font-size:13.5px}
+.poles{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:2px}
+.rpers p{margin-top:6px}
+
+/* career card v2: two short columns on top, evidence full width in three columns underneath */
+.cbody{display:block;padding:14px 18px 18px}
+.ctop{display:grid;grid-template-columns:1fr;gap:0 24px;align-items:start}
+.cside{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ev-cols{display:grid;grid-template-columns:1fr;gap:0 16px;align-items:start}
+@media(min-width:900px){.ctop{grid-template-columns:1fr 1fr}.ev-cols{grid-template-columns:repeat(3,1fr)}.cbody{padding:16px 22px 22px}}
+.evid{margin-top:14px}.ev-h{margin-bottom:2px}
+
+.ev-row,.ev-row2{display:grid;grid-template-columns:1fr;gap:0 14px;align-items:start}
+@media(min-width:900px){.ev-row{grid-template-columns:repeat(3,1fr)}.ev-row2{grid-template-columns:1fr 1fr}}
+.ev-row .ev-l{height:calc(100% - 6px)}
