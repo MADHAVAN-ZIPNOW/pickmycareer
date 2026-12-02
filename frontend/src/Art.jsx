@@ -41,17 +41,17 @@ export function OrbitPanel() {
     <div className="sa" aria-hidden="true">
       <svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="ob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1E1B4B" /><stop offset=".6" stopColor="#4338CA" /><stop offset="1" stopColor="#7C3AED" /></linearGradient>
-          <radialGradient id="og"><stop offset="0" stopColor="#C4B5FD" stopOpacity=".95" /><stop offset="1" stopColor="#6366F1" stopOpacity="0" /></radialGradient>
+          <linearGradient id="ob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#010208" /><stop offset=".5" stopColor="#060B18" /><stop offset="1" stopColor="#1A2236" /></linearGradient>
+          <radialGradient id="og"><stop offset="0" stopColor="#E2E8F0" stopOpacity=".55" /><stop offset="1" stopColor="#94A3B8" stopOpacity="0" /></radialGradient>
         </defs>
         <rect width="300" height="640" fill="url(#ob)" />
         {Array.from({ length: 26 }, (_, i) => <circle key={i} cx={(i * 97) % 300} cy={(i * 53) % 640} r={i % 3 ? 1.2 : 2} fill="#fff" className="twk" style={{ animationDelay: (i % 7) * 0.4 + 's' }} />)}
         <circle cx={CX} cy={CY} r="120" fill="url(#og)" className="glow" />
-        {[70, 112].map((r) => <circle key={r} cx={CX} cy={CY} r={r} fill="none" stroke="rgba(255,255,255,.25)" strokeDasharray="3 7" />)}
+        {[60, 96].map((r) => <circle key={r} cx={CX} cy={CY} r={r} fill="none" stroke="rgba(255,255,255,.25)" strokeDasharray="3 7" />)}
         <circle cx={CX} cy={CY} r="42" fill="rgba(255,255,255,.18)" className="pulse" />
         <circle cx={CX} cy={CY} r="30" fill="#fff" />
-        <g transform={`translate(${CX - 15} ${CY - 15}) scale(1.25)`} fill="none" stroke="#4338CA" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={P.cap} /></g>
-        {ring(["laptop", "heart", "bank"], 70, 22)}
+        <g transform={`translate(${CX - 15} ${CY - 15}) scale(1.25)`} fill="none" stroke="#0F172A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={P.cap} /></g>
+        {ring(["laptop", "heart", "bank"], 60, 22)}
         {ring(['flask', 'wrench', 'pencil', 'chart', 'brief', 'sprout'], 112, 36, true)}
       </svg>
     </div>
@@ -61,20 +61,24 @@ export function OrbitPanel() {
 /** Right: the Jarvis rocket (animated GIF) that climbs slowly as the student answers. Animation only, no text. */
 export function RocketPanel({ pct = 0 }) {
   const top = 60 - Math.min(1, Math.max(0, pct / 100)) * 40
-  const stars = Array.from({ length: 24 }, (_, i) => [(i * 71) % 300, (i * 47) % 640, i % 3 ? 1.1 : 1.9])
-  const streaks = Array.from({ length: 8 }, (_, i) => ({ x: 20 + ((i * 97) % 262), len: 36 + ((i * 29) % 50), t: 3.2 + (i % 4) * 0.9, d: -((i * 0.9) % 4) }))
+  const tints = ['#FFFFFF', '#FFFFFF', '#DBEAFE', '#FFFFFF', '#FEF3C7']
+  const stars = Array.from({ length: 70 }, (_, i) => [(i * 71 + (i % 5) * 13) % 300, (i * 47 + (i % 7) * 29) % 640, i % 9 === 0 ? 1.9 : i % 3 ? 0.8 : 1.2, tints[i % 5], 0.45 + ((i * 17) % 50) / 100])
+  const streaks = Array.from({ length: 6 }, (_, i) => ({ x: 20 + ((i * 97) % 262), len: 30 + ((i * 29) % 40), t: 4 + (i % 4) * 1.1, d: -((i * 1.1) % 5) }))
   return (
     <div className="sa sa-rocket" aria-hidden="true">
       <svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4C1D95" /><stop offset=".5" stopColor="#7C3AED" /><stop offset="1" stopColor="#EC4899" /></linearGradient>
+          <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#010208" /><stop offset=".45" stopColor="#050913" /><stop offset=".8" stopColor="#0B1222" /><stop offset="1" stopColor="#1A2236" /></linearGradient>
+          <linearGradient id="mw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#CBD5E1" stopOpacity=".16" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <filter id="mwb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
         </defs>
         <rect x="-60" width="420" height="640" fill="url(#rb)" />
+        <ellipse cx="150" cy="250" rx="60" ry="330" fill="url(#mw)" filter="url(#mwb)" transform="rotate(32 150 250)" />
         <g>
           <animateTransform attributeName="transform" type="translate" from="0 0" to="0 640" dur="14s" repeatCount="indefinite" />
-          {[0, -640].map((o) => <g key={o} transform={`translate(0 ${o})`}>{stars.map(([x, yy, r], i) => <circle key={i} cx={x} cy={yy} r={r} fill="#fff" opacity=".85" />)}</g>)}
+          {[0, -640].map((o) => <g key={o} transform={`translate(0 ${o})`}>{stars.map(([x, yy, r, f, op], i) => <circle key={i} cx={x} cy={yy} r={r} fill={f} opacity={op} className={i % 4 === 0 ? 'twk' : undefined} style={i % 4 === 0 ? { animationDelay: (i % 9) * 0.5 + 's' } : undefined} />)}</g>)}
         </g>
-        {streaks.map((k, i) => <line key={i} x1={k.x} y1="0" x2={k.x} y2={k.len} stroke="#fff" strokeWidth="1.4" strokeLinecap="round" className="streak" style={{ '--t': k.t + 's', animationDelay: k.d + 's' }} />)}
+        {streaks.map((k, i) => <line key={i} x1={k.x} y1="0" x2={k.x} y2={k.len} stroke="#E2E8F0" strokeWidth="1.2" strokeLinecap="round" className="streak" style={{ '--t': k.t + 's', animationDelay: k.d + 's' }} />)}
       </svg>
       <div className="rk-wrap" style={{ top: top + '%' }}><img src="/rocket.gif" alt="" className="rk-img" /></div>
     </div>
