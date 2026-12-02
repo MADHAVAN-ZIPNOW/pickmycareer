@@ -9,7 +9,7 @@ const Rows = ({ r }) => r.map(([k, v]) => <div className="row" key={k}><span>{k}
 const Journey = () => <div className="journey">{[t('ஆர்வம்', 'Interest'), t('படிப்பு', 'Course'), t('கல்லூரி', 'College'), t('கட்டணம்', 'Fees'), t('வீடியோ', 'Videos'), t('தேர்வு', 'Exam')].map((j) => <i key={j}>{j}</i>)}</div>
 
 const CARDS = [
-  { k: 'k1', t: 'quiz', ic: '🧠', ta: 'திறன் மதிப்பீடு', en: 'Assessment', d: { ta: '100 எளிய கேள்விகள். உனக்கான 3 சிறந்த தொழில்களைக் கண்டறி.', en: '100 simple questions. Find your top 3 careers.' } },
+  { k: 'k1', t: 'quiz', ic: '🧠', ta: 'திறன் மதிப்பீடு', en: 'Assessment', d: { ta: '100 கேள்விகள். உனக்கான தனிப்பட்ட தொழில் அறிக்கையைப் பெறு.', en: '100 questions. Get your personal career report.' } },
   { k: 'k2', t: 'experts', ic: '🎤', ta: 'நிபுணர் உரை', en: 'Expert Speech', d: { ta: 'நிபுணர்களிடம் கேள்: படிப்புகள், தேர்வுகள், உதவித்தொகை.', en: 'Listen to experts: courses, exams, scholarships.' } },
   { k: 'k3', t: 'careers', ic: '🚀', ta: 'தொழில் பாதை', en: 'Career Path', d: { ta: 'உன் தொழிலைத் தேர்ந்தெடு. படிப்பு, தேர்வு, கட்டணம் பார்.', en: 'Choose your career. See course, exam and fees.' } },
   { k: 'k4', t: 'colleges', ic: '🏫', ta: 'கல்லூரி & கட்டணம்', en: 'College & Fees', d: { ta: 'கல்லூரி, கட்டணம், விடுதி, உதவித்தொகை ஒப்பிடு.', en: 'Compare colleges, fees, hostel and scholarships.' } },
@@ -58,7 +58,7 @@ function Shell({ onClose, children }) {
 
 function Panel({ view, setView, toast }) {
   const close = () => setView(null)
-  if (view.t === 'quiz') return <Quiz onClose={close} setA={setView} />
+  if (view.t === 'quiz') return <Quiz onClose={close} />
   if (view.t === 'careers') return <Careers close={close} setView={setView} />
   if (view.t === 'career') return <CareerDetail id={view.id} close={close} setView={setView} />
   if (view.t === 'experts') return <Experts close={close} />

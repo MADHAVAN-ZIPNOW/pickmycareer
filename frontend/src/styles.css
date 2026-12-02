@@ -859,3 +859,28 @@ header.top{overflow:visible}
 
 :root{--pg:url(/pongal-en-v2.jpg)}
 body[data-lang="ta"]{--pg:url(/pongal-ta-v2.jpg)}
+
+/* assessment answers + report */
+.ans.five{grid-template-columns:repeat(5,1fr)}.ans.pick{grid-template-columns:1fr}
+.ans.five button{font-size:13.5px;padding:6px 4px}.ans.pick button{text-align:left;padding:10px 16px;min-height:52px}
+.ans button.sel{border-color:var(--acc);background:var(--pale)}
+@media(max-width:560px){.ans.five{grid-template-columns:1fr}}
+.modal.rep{max-width:860px}
+.report{display:block;font-size:15.5px;line-height:1.55}
+.rtop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding-right:44px}
+.rh{display:flex;gap:10px;align-items:center;font-size:20px;color:var(--pri);margin:28px 0 10px;padding-top:12px;border-top:2px solid var(--line)}
+.rh span{background:var(--acc);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px;flex:none}
+.report h4{margin:16px 0 6px;color:var(--pri)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.rgrid div{background:var(--pale);border-radius:12px;padding:8px 12px}.rgrid small{display:block;color:var(--mut);font-size:12px}.rgrid b{word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips span{background:var(--pale);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--pri)}
+.rnote{background:#FEF9C3;border-radius:12px;padding:10px 14px;margin:10px 0}
+.rcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;background:#fff}.rcard p{margin:6px 0 0}
+.rcard summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px}.sc{color:var(--ok);font-weight:800;white-space:nowrap}
+.rbar{margin:8px 0 2px}.rbar>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:14px}.rbar span{color:var(--mut)}
+.bk{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bk i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#8B5CF6);border-radius:99px}
+.rsm{font-size:13.5px;color:var(--mut);margin:2px 0 6px}
+.rl{padding-left:20px;margin:6px 0}.rl li{margin:4px 0}
+.tw{overflow-x:auto}.report table{width:100%;border-collapse:collapse;font-size:14px}.report th,.report td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.rfinal{background:var(--pale);border-radius:14px;padding:14px 16px;margin-top:16px;font-weight:600}
+@media print{body *{visibility:hidden}.modal.rep,.modal.rep *{visibility:visible}.modal.rep{position:absolute;left:0;top:0;width:100%;max-width:none;box-shadow:none}.no-print,.x{display:none!important}}

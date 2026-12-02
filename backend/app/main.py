@@ -10,6 +10,9 @@ from .db import Base, engine, get_db, SessionLocal
 from . import models as m
 from .security import hash_pw, check_pw, make_token, current_user
 from .seed import seed
+from .questions import QUESTIONS, public_questions
+from .scoring import valid_answers
+from .report import build_report
 
 app = FastAPI(title="Career Path API")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
@@ -85,7 +88,7 @@ def scholarships(db: Session = Depends(get_db)): return all_rows(db, m.Scholarsh
 
 
 @app.get("/api/quiz/questions")
-def questions(db: Session = Depends(get_db)): return all_rows(db, m.Question)
+def questions(): return public_questions()
 
 
 # ---------- auth ----------
@@ -136,15 +139,29 @@ def me(u: m.User = Depends(current_user)): return user_out(u)
 
 # ---------- quiz + mentor ----------
 class QuizSubmit(BaseModel):
-    scores: dict[str, int]
+    answers: dict[str, int]
+    profile: dict[str, str] = {}
 
 
 @app.post("/api/quiz/submit")
 def quiz_submit(b: QuizSubmit, u: m.User = Depends(current_user), db: Session = Depends(get_db)):
-    db.add(m.QuizResult(user_id=u.id, scores=b.scores))
+    ans = valid_answers(b.answers)
+    if len(ans) < len(QUESTIONS):
+        raise HTTPException(422, f"Please answer all {len(QUESTIONS)} questions ({len(ans)} answered).")
+    prof = {k: v.strip()[:300] for k, v in b.profile.items() if k in ("stream", "marks", "family", "concerns")}
+    prof.update(name=u.name, cls=u.qualification, location=u.village)
+    report = build_report(prof, ans)
+    db.add(m.QuizResult(user_id=u.id, scores={"answers": {str(k): v for k, v in ans.items()}, "profile": prof, "report": report}))
     db.commit()
-    top = sorted(b.scores.items(), key=lambda x: -x[1])[:3]
-    return {"top": [{"career_id": k, "score": s, "percent": round(s / 20 * 100)} for k, s in top]}
+    return report
+
+
+@app.get("/api/quiz/report")
+def latest_report(u: m.User = Depends(current_user), db: Session = Depends(get_db)):
+    r = db.scalar(select(m.QuizResult).where(m.QuizResult.user_id == u.id).order_by(m.QuizResult.id.desc()))
+    rep = (r.scores or {}).get("report") if r else None
+    if not rep: raise HTTPException(404, "No assessment report yet. Please take the assessment first.")
+    return rep
 
 
 class Mentor(BaseModel):
