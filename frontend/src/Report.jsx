@@ -116,9 +116,11 @@ export function Report({ rep, onRetake, onHome }) {
   useEffect(() => {
     const els = root.current?.querySelectorAll('.reveal') || []
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.06 })
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0, rootMargin: '0px 0px -4% 0px' })
     els.forEach((e) => io.observe(e))
-    return () => io.disconnect()
+    // safety net: never leave a section invisible (very tall sections, odd browsers)
+    const t = setTimeout(() => els.forEach((e) => e.classList.add('in')), 1800)
+    return () => { io.disconnect(); clearTimeout(t) }
   }, [rep])
   const info = [['Class', sn.class], ['Location', sn.location], ['Stream', sn.stream], ['Subjects', sn.subjects], ['Marks', sn.marks]]
   return (
