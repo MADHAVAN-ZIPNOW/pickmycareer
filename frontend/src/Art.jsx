@@ -67,6 +67,8 @@ export function RocketPanel({ pct = 0 }) {
       <svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1E1B4B" /><stop offset=".55" stopColor="#4F46E5" /><stop offset="1" stopColor="#EC4899" /></linearGradient>
+          <linearGradient id="rbody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0B0F1A" /><stop offset=".45" stopColor="#374151" /><stop offset="1" stopColor="#0B0F1A" /></linearGradient>
+          <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E0F2FE" /><stop offset=".5" stopColor="#7DD3FC" /><stop offset="1" stopColor="#818CF8" stopOpacity="0" /></linearGradient>
         </defs>
         <rect width="300" height="640" fill="url(#rb)" />
         <g>
@@ -80,11 +82,20 @@ export function RocketPanel({ pct = 0 }) {
         <path d={`M${CX} 600 L${CX} ${y + 30}`} stroke="rgba(255,255,255,.3)" strokeWidth="3" strokeDasharray="4 10" className="trail" />
         <g className="rocket" style={{ transform: `translate(${CX}px, ${y}px)` }}>
           <g className="wob">
-            <path d="M-6 22 L0 56 L6 22Z" fill="#FBBF24" className="flame" />
-            <path d="M-10 8 L-24 28 L-10 24Z M10 8 L24 28 L10 24Z" fill="#F472B6" />
-            <path d="M0 -38 C16 -22 16 10 11 24 L-11 24 C-16 10 -16 -22 0 -38Z" fill="#fff" />
-            <path d="M0 -38 C7 -32 10 -25 11 -18 L-11 -18 C-10 -25 -7 -32 0 -38Z" fill="#F472B6" />
-            <circle cx="0" cy="-4" r="7" fill="#6366F1" stroke="#C7D2FE" strokeWidth="2" />
+            <g className="flame">
+              <path d="M-11 30 Q0 96 11 30Z" fill="url(#fl)" opacity=".55" />
+              <path d="M-7 30 Q0 74 7 30Z" fill="url(#fl)" />
+              <path d="M-3.5 30 Q0 54 3.5 30Z" fill="#fff" />
+            </g>
+            {[[-6, 62], [5, 74], [-2, 88]].map(([px, py], i) => <circle key={i} cx={px} cy={py} r={2.2 - i * 0.4} fill="#BAE6FD" className="spark" style={{ animationDelay: i * 0.25 + 's' }} />)}
+            <rect x="-20" y="-6" width="7" height="12" rx="2" fill="#1F2937" />
+            <rect x="13" y="-6" width="7" height="12" rx="2" fill="#1F2937" />
+            <rect x="-9" y="26" width="18" height="6" rx="2" fill="#0B0F1A" />
+            <path d="M0 -46 C15 -33 16 -6 14 26 L-14 26 C-16 -6 -15 -33 0 -46Z" fill="url(#rbody)" />
+            <path d="M-14.3 -17 L14.3 -17 L14.6 -11 L-14.6 -11Z" fill="#F97316" />
+            <path d="M-14.6 -11 L14.6 -11 L14.7 -9 L-14.7 -9Z" fill="#DC2626" />
+            <ellipse cx="-6" cy="-20" rx="2.4" ry="16" fill="#fff" opacity=".16" />
+            <circle cx="0" cy="-28" r="3.2" fill="#38BDF8" opacity=".9" />
           </g>
         </g>
       </svg>

@@ -18,6 +18,7 @@ const TIPS = {
   Aptitude: ['Be honest about your skills today. Skills can always be improved.', 'இன்று உன் திறன்களைப் பற்றி உண்மையாகச் சொல். திறன்களை எப்போதும் வளர்க்கலாம்.'],
   'Your Stream': ['Almost there! These questions are about your own stream.', 'கிட்டத்தட்ட முடிந்துவிட்டது! இவை உன் பிரிவு பற்றிய கேள்விகள்.'],
 }
+const SHORT_TA = { Orientation: 'பணி நாட்டம்', Interest: 'ஆர்வம்', Personality: 'ஆளுமை', Aptitude: 'திறன்' }
 const STREAMS = ['Science', 'Commerce', 'Arts', 'Diploma', 'ITI', 'Not decided yet']
 const STREAM_TA = { Science: 'அறிவியல்', Commerce: 'வணிகவியல்', Arts: 'கலை', Diploma: 'டிப்ளமா', ITI: 'ITI', 'Not decided yet': 'இன்னும் முடிவு செய்யவில்லை' }
 const DRAFT = 'cp_assess_draft_v2'
@@ -106,7 +107,7 @@ export function QuizPage({ onClose, lang, setLang }) {
                 </div>
               </div>
               <div className="asteps">
-                {['Orientation', 'Interest', 'Personality', 'Aptitude'].map((s) => <div key={s}><span>{SECTION_INFO[s][0]}</span><b>{ta ? SECTION_INFO[s][2] : s}</b><small>{ta ? '' : SECTION_INFO[s][1]}</small></div>)}
+                {['Orientation', 'Interest', 'Personality', 'Aptitude'].map((s) => <div key={s}><span>{SECTION_INFO[s][0]}</span><b>{ta ? SHORT_TA[s] : s}</b><small>{ta ? '' : SECTION_INFO[s][1]}</small></div>)}
               </div>
               <h3>{t('உன்னைப் பற்றி சில தகவல்கள்', 'A little about you')} <small>({t('விருப்பம்', 'optional')})</small></h3>
               <div className="aform">
@@ -119,7 +120,7 @@ export function QuizPage({ onClose, lang, setLang }) {
                 <label>{t('தொழில் குறித்த கவலை', 'Career concerns or confusion')}<input className="inp" value={prof.concerns} onChange={set('concerns')} maxLength={200} placeholder="e.g. I like many things and cannot choose" /></label>
               </div>
               <div className="abtns">
-                <button className="btn b-ok" disabled={busyLoad} onClick={() => begin(true)}>{busyLoad ? '…' : canResume ? t('மீண்டும் தொடங்கு', 'Start again') : t(`மதிப்பீட்டைத் தொடங்கு (${total} கேள்விகள்)`, `Start the assessment (${total} questions)`)}</button>
+                <button className="btn b-ok" disabled={busyLoad} onClick={() => begin(true)}>{busyLoad ? '…' : canResume ? t('மீண்டும் தொடங்கு', 'Start again') : t(`தொடங்கு (${total} கேள்விகள்)`, `Start the assessment (${total} questions)`)}</button>
                 {canResume && <button className="btn b-pri" disabled={busyLoad} onClick={() => begin(false)}>{t('விட்ட இடத்திலிருந்து தொடரு', 'Continue where I left off')} ({answered})</button>}
                 <button className="btn b-out" disabled={busyLoad} onClick={oldReport}>{t('என் கடைசி அறிக்கை', 'View my last report')}</button>
               </div>
