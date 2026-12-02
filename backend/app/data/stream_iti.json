@@ -1,0 +1,115 @@
+{
+  "stream": "ITI",
+  "questions": [
+    {"question_id": 101, "kind": "interest", "question": "Do you enjoy working with tools like a spanner, screwdriver or drill?", "question_ta": "ஸ்பானர், ஸ்க்ரூடிரைவர், டிரில் போன்ற tools வைத்து வேலை செய்வது உனக்குப் பிடிக்குமா?", "scale": {"eng": 1, "o_hands": 1}},
+    {"question_id": 102, "kind": "skill", "question": "Can you open a fan, mixie or bike part and try to fix it?", "question_ta": "ஃபேன், மிக்ஸி அல்லது பைக் பாகத்தைத் திறந்து சரி செய்ய உன்னால் முடியுமா?", "scale": {"a_tech": 1, "eng": 0.6, "o_hands": 0.6}},
+    {"question_id": 103, "kind": "interest", "question": "Do you like electrical work, like wiring, switches and motors?", "question_ta": "வயரிங், ஸ்விட்ச், மோட்டார் போன்ற electrical வேலை உனக்குப் பிடிக்குமா?", "scale": {"eng": 1, "o_hands": 0.6, "a_tech": 0.4}},
+    {
+      "question_id": 104, "kind": "env",
+      "question": "Where would you like to work every day?",
+      "question_ta": "தினமும் நீ எங்கே வேலை செய்ய விரும்புவாய்?",
+      "options": [
+        {"en": "In a workshop with machines", "ta": "மெஷின்கள் உள்ள workshop-இல்", "w": {"eng": 1, "o_hands": 1}},
+        {"en": "On a building or road site, outside", "ta": "வெளியில், கட்டிடம் அல்லது சாலை வேலை நடக்கும் இடத்தில்", "w": {"eng": 0.7, "o_hands": 0.7, "agri": 0.3}},
+        {"en": "In a computer room or lab", "ta": "கம்ப்யூட்டர் அறை அல்லது lab-இல்", "w": {"tech": 1, "sci": 0.5, "a_tech": 0.5}},
+        {"en": "Going to customers' homes and shops", "ta": "வாடிக்கையாளர்களின் வீடு, கடைகளுக்குப் போய்", "w": {"entre": 1, "o_people": 0.5, "o_hands": 0.5}}
+      ]
+    },
+    {"question_id": 105, "kind": "interest", "question": "Would you like to learn computer coding or make a simple website?", "question_ta": "கம்ப்யூட்டர் coding கற்றுக்கொள்ளவோ, எளிய website உருவாக்கவோ உனக்கு ஆசையா?", "scale": {"tech": 1, "a_logic": 0.5, "o_ideas": 0.4}},
+    {"question_id": 106, "kind": "skill", "question": "Can you measure things correctly with a scale or tape and cut them neatly?", "question_ta": "ஸ்கேல் அல்லது டேப் வைத்து சரியாக அளந்து, நேர்த்தியாக வெட்ட உன்னால் முடியுமா?", "scale": {"a_detail": 1, "eng": 0.6, "a_num": 0.4}},
+    {
+      "question_id": 107, "kind": "path",
+      "question": "What would you like to do first after ITI?",
+      "question_ta": "ITI முடித்த பிறகு முதலில் என்ன செய்ய விரும்புவாய்?",
+      "options": [
+        {"en": "Join a diploma in the second year (lateral entry)", "ta": "Diploma-வில் இரண்டாம் ஆண்டில் சேர்வேன் (lateral entry)", "w": {"x_degree": 1, "eng": 0.5}},
+        {"en": "Join a company as an apprentice", "ta": "Apprentice ஆக ஒரு company-யில் சேர்வேன்", "w": {"x_job": 1, "eng": 0.6}},
+        {"en": "Write exams for a government job", "ta": "அரசு வேலைக்கான தேர்வுகள் எழுதுவேன்", "w": {"x_govt": 1, "gov": 0.6}},
+        {"en": "Start working and earning right away", "ta": "உடனே வேலைக்குப் போய் சம்பாதிப்பேன்", "w": {"x_job": 1}}
+      ]
+    },
+    {"question_id": 108, "kind": "interest", "question": "Do you like finding the fault in a machine and making it run again?", "question_ta": "மெஷினில் என்ன பிரச்சனை என்று கண்டுபிடித்து, மீண்டும் ஓட வைப்பது உனக்குப் பிடிக்குமா?", "scale": {"eng": 1, "o_improve": 0.6, "p_logic": 0.5}},
+    {
+      "question_id": 109, "kind": "pressure",
+      "question": "What does your family say about your career?",
+      "question_ta": "உன் career பற்றி உன் குடும்பம் என்ன சொல்கிறது?",
+      "options": [
+        {"en": "They want me to get a job and earn soon", "ta": "சீக்கிரம் வேலைக்குப் போய் சம்பாதிக்க வேண்டும் என்கிறார்கள்", "w": {"x_family": 1, "x_job": 1}},
+        {"en": "They want me to get a government job", "ta": "அரசு வேலை வாங்க வேண்டும் என்கிறார்கள்", "w": {"x_family": 1, "x_govt": 1, "gov": 0.5}},
+        {"en": "They want me to study more", "ta": "இன்னும் படிக்க வேண்டும் என்கிறார்கள்", "w": {"x_family": 0.7, "x_degree": 1}},
+        {"en": "They let me choose my own way", "ta": "நானே வழியைத் தேர்ந்தெடுக்க விடுகிறார்கள்", "w": {"p_indep": 0.6}}
+      ]
+    },
+    {"question_id": 110, "kind": "interest", "question": "Would you enjoy drawing parts or house plans on a computer using CAD?", "question_ta": "CAD பயன்படுத்தி கம்ப்யூட்டரில் பாகங்கள் அல்லது வீட்டு plan வரைவது உனக்குப் பிடிக்குமா?", "scale": {"eng": 1, "design": 0.6, "a_tech": 0.5}},
+    {"question_id": 111, "kind": "skill", "question": "Do you follow safety rules and steps carefully when doing a work?", "question_ta": "வேலை செய்யும்போது பாதுகாப்பு விதிகளையும் படிகளையும் கவனமாகப் பின்பற்றுவாயா?", "scale": {"a_detail": 1, "p_structure": 0.7, "a_calm": 0.4}},
+    {"question_id": 112, "kind": "interest", "question": "Would you like a government technical job, like in Railways or the Electricity Board?", "question_ta": "ரயில்வே அல்லது மின்வாரியம் போன்ற அரசு technical வேலை உனக்குப் பிடிக்குமா?", "scale": {"gov": 1, "eng": 0.7}},
+    {
+      "question_id": 113, "kind": "env",
+      "question": "Which kind of workplace suits you best?",
+      "question_ta": "எந்த மாதிரியான வேலை இடம் உனக்கு மிகவும் பொருந்தும்?",
+      "options": [
+        {"en": "A big private factory with shifts and good pay", "ta": "ஷிப்ட் மற்றும் நல்ல சம்பளம் உள்ள பெரிய private factory", "w": {"eng": 1, "p_pressure": 0.5, "p_structure": 0.5}},
+        {"en": "A government department with fixed work hours", "ta": "நிலையான நேரம் உள்ள அரசு துறை", "w": {"gov": 1, "p_structure": 0.7}},
+        {"en": "My own small shop where I am the boss", "ta": "நானே முதலாளியாக இருக்கும் என் சொந்த சிறிய கடை", "w": {"entre": 1, "p_indep": 0.7, "p_risk": 0.5}},
+        {"en": "A quiet lab or service centre with computers", "ta": "கம்ப்யூட்டர்கள் உள்ள அமைதியான lab அல்லது service centre", "w": {"tech": 0.8, "sci": 0.6, "a_detail": 0.4}}
+      ]
+    },
+    {"question_id": 114, "kind": "skill", "question": "Do you have a steady hand for work like welding, filing or fitting parts?", "question_ta": "வெல்டிங், ராவுதல், பாகங்களைப் பொருத்துதல் போன்ற வேலைக்கு உனக்கு நிலையான கை இருக்கிறதா?", "scale": {"o_hands": 1, "a_detail": 0.7, "eng": 0.6}},
+    {"question_id": 115, "kind": "interest", "question": "Do you like civil work, like building walls, plumbing or working at a construction site?", "question_ta": "சுவர் கட்டுதல், பிளம்பிங், கட்டுமான இடத்தில் வேலை போன்ற civil வேலை உனக்குப் பிடிக்குமா?", "scale": {"eng": 1, "o_hands": 0.7, "o_visible": 0.4}},
+    {
+      "question_id": 116, "kind": "path",
+      "question": "Would you like to finish 12th through NIOS and study more?",
+      "question_ta": "NIOS மூலம் 12th முடித்து மேலும் படிக்க விரும்புவாயா?",
+      "options": [
+        {"en": "Yes, I want to get a degree one day", "ta": "ஆமாம், ஒருநாள் degree வாங்க விரும்புகிறேன்", "w": {"x_degree": 1}},
+        {"en": "Yes, if I can study while working", "ta": "ஆமாம், வேலை செய்துகொண்டே படிக்க முடிந்தால்", "w": {"x_degree": 0.7, "x_job": 0.7}},
+        {"en": "Yes, to be able to write government exams", "ta": "ஆமாம், அரசுத் தேர்வுகள் எழுத முடிவதற்காக", "w": {"x_govt": 1, "x_degree": 0.5}},
+        {"en": "No, I want to focus only on my trade skills", "ta": "வேண்டாம், என் trade திறமையில் மட்டும் கவனம் செலுத்துவேன்", "w": {"x_job": 1, "x_business": 0.5}}
+      ]
+    },
+    {"question_id": 117, "kind": "skill", "question": "Can you talk politely to a customer and explain what is wrong with their machine?", "question_ta": "வாடிக்கையாளரிடம் பணிவாகப் பேசி, அவர் மெஷினில் என்ன பிரச்சனை என்று விளக்க உன்னால் முடியுமா?", "scale": {"a_people": 1, "a_verbal": 0.7, "entre": 0.4}},
+    {"question_id": 118, "kind": "interest", "question": "Would you like to start your own small service business, like a repair shop or an electrical shop?", "question_ta": "repair கடை அல்லது electrical கடை போன்ற உன் சொந்த சிறிய service business தொடங்க விரும்புகிறாயா?", "scale": {"entre": 1, "o_start": 1, "p_risk": 0.4}},
+    {
+      "question_id": 119, "kind": "pressure",
+      "question": "What worries you most about money and studies?",
+      "question_ta": "பணம் மற்றும் படிப்பு பற்றி உன்னை அதிகம் கவலைப்பட வைப்பது எது?",
+      "options": [
+        {"en": "My family cannot pay more fees", "ta": "என் குடும்பத்தால் இன்னும் கட்டணம் கட்ட முடியாது", "w": {"x_money": 1, "x_job": 0.6}},
+        {"en": "I must earn quickly to help my family", "ta": "குடும்பத்துக்கு உதவ நான் சீக்கிரம் சம்பாதிக்க வேண்டும்", "w": {"x_money": 1, "x_family": 0.7, "x_job": 1}},
+        {"en": "I need money to start my own work", "ta": "சொந்தத் தொழில் தொடங்க எனக்குப் பணம் தேவை", "w": {"x_money": 0.8, "x_business": 1, "entre": 0.5}},
+        {"en": "Money is not a big worry for me", "ta": "பணம் எனக்குப் பெரிய கவலை இல்லை", "w": {}}
+      ]
+    },
+    {"question_id": 120, "kind": "skill", "question": "Can you learn to use a new machine just by watching someone and trying it yourself?", "question_ta": "ஒருவர் செய்வதைப் பார்த்து, நீயே முயற்சி செய்து புதிய மெஷினை இயக்கக் கற்றுக்கொள்ள முடியுமா?", "scale": {"a_learn": 1, "a_tech": 0.7, "o_hands": 0.5}},
+    {"question_id": 121, "kind": "interest", "question": "Do you like making things in a factory, like parts and machines, again and again with good quality?", "question_ta": "factory-யில் பாகங்கள், மெஷின்களை நல்ல தரத்தோடு திரும்பத் திரும்பச் செய்வது உனக்குப் பிடிக்குமா?", "scale": {"eng": 1, "o_improve": 0.5, "p_structure": 0.5}},
+    {
+      "question_id": 122, "kind": "path",
+      "question": "Which short skill course would you like to learn after ITI?",
+      "question_ta": "ITI-க்குப் பிறகு எந்த short skill course படிக்க விரும்புவாய்?",
+      "options": [
+        {"en": "AutoCAD or other CAD software", "ta": "AutoCAD அல்லது வேறு CAD software", "w": {"x_job": 0.7, "eng": 0.8, "design": 0.4}},
+        {"en": "PLC, solar or other new technology", "ta": "PLC, solar போன்ற புதிய technology", "w": {"x_job": 0.7, "eng": 1, "o_improve": 0.4}},
+        {"en": "Computer, coding or web design", "ta": "கம்ப்யூட்டர், coding அல்லது web design", "w": {"x_job": 0.5, "tech": 1}},
+        {"en": "Business and shop-running skills", "ta": "வியாபாரம் மற்றும் கடை நடத்தும் திறன்கள்", "w": {"x_business": 1, "entre": 0.8}}
+      ]
+    },
+    {"question_id": 123, "kind": "skill", "question": "Are you good at simple maths for measuring, counting and working out the cost of a job?", "question_ta": "அளவிடுதல், எண்ணுதல், ஒரு வேலையின் செலவைக் கணக்கிடுதல் போன்ற எளிய கணக்கில் நீ நன்றாக இருக்கிறாயா?", "scale": {"a_num": 1, "a_detail": 0.5, "biz": 0.3}},
+    {"question_id": 124, "kind": "pressure", "question": "Do you worry that people may not respect ITI, or that you may choose the wrong path?", "question_ta": "ITI-யை மக்கள் மதிக்க மாட்டார்களோ, அல்லது தவறான வழியைத் தேர்ந்தெடுத்துவிடுவேனோ என்று கவலைப்படுகிறாயா?", "scale": {"x_fear": 1, "x_family": 0.4}},
+    {"question_id": 125, "kind": "skill", "question": "Can you stay calm and patient when a machine does not work even after many tries?", "question_ta": "பல முறை முயன்றும் மெஷின் வேலை செய்யாதபோது நீ அமைதியாகவும் பொறுமையாகவும் இருக்க முடியுமா?", "scale": {"a_calm": 1, "a_logic": 0.5, "p_pressure": 0.5}},
+    {"question_id": 126, "kind": "interest", "question": "Do you like electronic parts like circuits, sensors or mobile phone boards?", "question_ta": "சர்க்யூட், சென்சார், மொபைல் போன் போர்டு போன்ற electronic பாகங்கள் உனக்குப் பிடிக்குமா?", "scale": {"tech": 0.8, "eng": 0.8, "sci": 0.4}},
+    {"question_id": 127, "kind": "skill", "question": "Can you use a computer for simple things like typing, Excel and the internet?", "question_ta": "டைப்பிங், Excel, இன்டர்நெட் போன்ற எளிய வேலைகளுக்கு கம்ப்யூட்டர் பயன்படுத்த உன்னால் முடியுமா?", "scale": {"a_tech": 1, "tech": 0.6, "a_organise": 0.3}},
+    {"question_id": 128, "kind": "interest", "question": "Do you feel proud when you can see a finished thing that you made or fixed with your own hands?", "question_ta": "நீ கையால் செய்த அல்லது சரி செய்த பொருள் முழுமையாக இருப்பதைப் பார்க்கும்போது பெருமையாக உணர்கிறாயா?", "scale": {"o_hands": 1, "o_visible": 1}},
+    {"question_id": 129, "kind": "skill", "question": "Do you keep your tools and workplace neat, and plan your work before you start?", "question_ta": "உன் tools மற்றும் வேலை இடத்தை நேர்த்தியாக வைத்து, வேலையைத் தொடங்கும் முன் திட்டமிடுவாயா?", "scale": {"a_organise": 1, "p_structure": 0.6, "a_detail": 0.4}},
+    {
+      "question_id": 130, "kind": "env",
+      "question": "How would you like to do your work?",
+      "question_ta": "உன் வேலையை எப்படிச் செய்ய விரும்புவாய்?",
+      "options": [
+        {"en": "Alone, with my own hands and my own way", "ta": "தனியாக, என் கையால், என் வழியில்", "w": {"p_indep": 1, "o_hands": 0.6}},
+        {"en": "In a team with a good supervisor", "ta": "நல்ல supervisor உள்ள குழுவில்", "w": {"p_social": 0.8, "p_structure": 0.6}},
+        {"en": "As a team leader, guiding other workers", "ta": "மற்ற workers-க்கு வழிகாட்டும் team leader ஆக", "w": {"p_lead": 1, "o_teach": 0.6, "o_resp": 0.5}},
+        {"en": "Meeting new people and new problems every day", "ta": "தினமும் புதிய மனிதர்களையும் புதிய பிரச்சனைகளையும் சந்தித்து", "w": {"p_adapt": 1, "o_people": 0.7, "p_novelty": 0.6}}
+      ]
+    }
+  ]
+}

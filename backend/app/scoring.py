@@ -1,6 +1,7 @@
-"""Turns the 100 answers into dimension scores (0-100)."""
+"""Turns answers into dimension scores (0-100). All functions take the question list in use
+(100 general questions, plus 30 stream questions when a stream was chosen)."""
 from collections import defaultdict
-from .questions import QUESTIONS, SCALE
+from .questions import SCALE
 
 
 def value_of(q, a):
@@ -18,20 +19,27 @@ def value_of(q, a):
     return out
 
 
-def valid_answers(raw):
+def option_count(q):
+    return len(SCALE) if q["type"] == "scale" else len(q["options"])
+
+
+def answer_label(q, a):
+    return SCALE[a] if q["type"] == "scale" else q["options"][a]["label"]
+
+
+def valid_answers(raw, qs):
     """Keep only well-formed answers; returns {question_id: int}."""
     ans = {}
-    for q in QUESTIONS:
+    for q in qs:
         v = raw.get(str(q["id"]), raw.get(q["id"]))
-        n = len(SCALE) if q["type"] == "scale" else len(q["options"])
-        if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < n:
+        if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < option_count(q):
             ans[q["id"]] = v
     return ans
 
 
-def dimension_scores(ans):
+def dimension_scores(ans, qs):
     got, mx = defaultdict(float), defaultdict(float)
-    for q in QUESTIONS:
+    for q in qs:
         if q["id"] not in ans:
             continue
         for d, (p, m) in value_of(q, ans[q["id"]]).items():
@@ -40,17 +48,19 @@ def dimension_scores(ans):
     return {d: round(got[d] / mx[d] * 100) for d in mx if mx[d] > 0}
 
 
-def evidence(ans, dim, n=3):
-    """The student's own answers that pushed `dim` up the most, as quotable lines."""
+def evidence(ans, qs, dim, n=3, min_ratio=0.6):
+    """The student's own answers that pushed `dim` up the most: [{question, answer, no, strength}]."""
     rows = []
-    for q in QUESTIONS:
+    for q in qs:
         if q["id"] not in ans:
             continue
         p, m = value_of(q, ans[q["id"]]).get(dim, (0, 0))
-        if m and p / m >= 0.75:
-            a = ans[q["id"]]
-            text = q["text"].rstrip("?")
-            line = f"You said “{text}” → {SCALE[a]}" if q["type"] == "scale" else f"{text}? You chose: {q['options'][a]['label']}"
-            rows.append((p, line))
+        if m and p / m >= min_ratio:
+            rows.append((p, {"no": q["id"] + 1, "question": q["text"], "answer": answer_label(q, ans[q["id"]]), "kind": q.get("kind", "")}))
     rows.sort(key=lambda r: -r[0])
     return [r[1] for r in rows[:n]]
+
+
+def answers_of_kind(ans, qs, kind):
+    return [{"no": q["id"] + 1, "question": q["text"], "answer": answer_label(q, ans[q["id"]])}
+            for q in qs if q.get("kind") == kind and q["id"] in ans]

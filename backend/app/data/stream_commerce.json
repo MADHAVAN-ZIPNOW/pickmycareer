@@ -1,0 +1,80 @@
+{
+  "stream": "COMMERCE",
+  "questions": [
+    {"question_id": 101, "kind": "interest", "question": "Do you enjoy writing accounts, bills, or keeping a budget?", "question_ta": "கணக்கு எழுதுவது, பில் போடுவது, பட்ஜெட் வைத்துக்கொள்வது உனக்குப் பிடிக்குமா?", "scale": {"biz": 1, "a_detail": 0.5}},
+    {"question_id": 102, "kind": "skill", "question": "Can you do quick money calculations, like discount, interest, or profit, in your head?", "question_ta": "தள்ளுபடி, வட்டி, லாபம் போன்ற பணக் கணக்குகளை உன்னால் மனதிலேயே விரைவாகப் போட முடியுமா?", "scale": {"a_num": 1, "biz": 0.5}},
+    {"question_id": 103, "kind": "interest", "question": "Are you curious about how tax works and how the government earns and spends money?", "question_ta": "வரி எப்படி வேலை செய்கிறது, அரசாங்கம் எப்படி பணம் சம்பாதித்து செலவு செய்கிறது என்பதை அறிய உனக்கு ஆர்வமா?", "scale": {"biz": 1, "gov": 0.4}},
+    {"question_id": 104, "kind": "pressure", "question": "What is your family's wish about your career?", "question_ta": "உன் வேலை பற்றி உன் குடும்பத்தின் விருப்பம் என்ன?", "options": [
+      {"en": "They want me to take a safe, steady job", "ta": "நான் பாதுகாப்பான, நிலையான வேலைக்குப் போக வேண்டும் என்று விரும்புகிறார்கள்", "w": {"x_family": 1, "x_govt": 0.5}},
+      {"en": "They want me to join our family business", "ta": "நான் எங்கள் குடும்பத் தொழிலில் சேர வேண்டும் என்று விரும்புகிறார்கள்", "w": {"x_family": 1, "x_business": 1, "entre": 0.5}},
+      {"en": "They support whatever I choose", "ta": "நான் எதைத் தேர்ந்தெடுத்தாலும் ஆதரிக்கிறார்கள்", "w": {}},
+      {"en": "They want something, but I want something else", "ta": "அவர்கள் ஒன்று விரும்புகிறார்கள், ஆனால் நான் வேறு ஒன்று விரும்புகிறேன்", "w": {"x_family": 1, "x_fear": 0.5}}
+    ]},
+    {"question_id": 105, "kind": "interest", "question": "Would you like to work in a bank or help people with loans and savings?", "question_ta": "வங்கியில் வேலை செய்யவோ, மக்களுக்கு கடன் மற்றும் சேமிப்பில் உதவவோ உனக்கு விருப்பமா?", "scale": {"biz": 1, "o_people": 0.4, "o_resp": 0.4}},
+    {"question_id": 106, "kind": "skill", "question": "Can you use Excel or a similar sheet to make lists, totals, and tables?", "question_ta": "பட்டியல், கூட்டுத்தொகை, அட்டவணை செய்ய Excel அல்லது அது போன்ற தாளை உன்னால் பயன்படுத்த முடியுமா?", "scale": {"a_tech": 0.7, "a_organise": 0.7, "biz": 0.5}},
+    {"question_id": 107, "kind": "env", "question": "Where would you like to work every day?", "question_ta": "தினமும் எங்கே வேலை செய்ய விரும்புகிறாய்?", "options": [
+      {"en": "In a quiet office with a computer", "ta": "கணினியுடன் அமைதியான அலுவலகத்தில்", "w": {"biz": 1, "a_detail": 0.5, "p_structure": 0.5}},
+      {"en": "In a bank or a company with many customers", "ta": "நிறைய வாடிக்கையாளர்கள் உள்ள வங்கி அல்லது நிறுவனத்தில்", "w": {"biz": 1, "o_people": 1}},
+      {"en": "Outside, meeting people and visiting shops", "ta": "வெளியில், மக்களைச் சந்தித்து கடைகளுக்குச் செல்வது", "w": {"biz": 0.7, "p_social": 1, "o_people": 0.5}},
+      {"en": "In my own shop or business", "ta": "என் சொந்தக் கடை அல்லது தொழிலில்", "w": {"entre": 1, "x_business": 0.5, "o_start": 1}}
+    ]},
+    {"question_id": 108, "kind": "interest", "question": "Do you like selling things or convincing people to buy something?", "question_ta": "பொருட்களை விற்பது அல்லது வாங்கும்படி மக்களை சம்மதிக்க வைப்பது உனக்குப் பிடிக்குமா?", "scale": {"biz": 1, "p_social": 0.6, "o_people": 0.5}},
+    {"question_id": 109, "kind": "skill", "question": "Can you talk to new people politely and make them feel comfortable?", "question_ta": "புதிய மனிதர்களிடம் மரியாதையாகப் பேசி, அவர்களை சௌகரியமாக உணர வைக்க உன்னால் முடியுமா?", "scale": {"a_people": 1, "a_verbal": 0.5, "p_social": 0.5}},
+    {"question_id": 110, "kind": "interest", "question": "Are you interested in Instagram, YouTube, or ads, and how shops use them to get customers?", "question_ta": "Instagram, YouTube, விளம்பரங்கள், கடைகள் அவற்றை வைத்து வாடிக்கையாளர்களைப் பெறுவது பற்றி உனக்கு ஆர்வமா?", "scale": {"biz": 0.8, "media": 0.6, "a_creative": 0.5}},
+    {"question_id": 111, "kind": "path", "question": "What do you plan to study after 12th?", "question_ta": "12th முடிந்ததும் என்ன படிக்கத் திட்டமிடுகிறாய்?", "options": [
+      {"en": "B.Com or BBA for a business degree", "ta": "வணிகப் பட்டத்திற்கு B.Com அல்லது BBA", "w": {"x_degree": 1, "biz": 1}},
+      {"en": "BCA to learn computers and software", "ta": "கணினி மற்றும் மென்பொருள் கற்க BCA", "w": {"x_degree": 1, "tech": 1}},
+      {"en": "A short course or diploma, then a job", "ta": "ஒரு குறுகிய படிப்பு அல்லது டிப்ளமா, பிறகு வேலை", "w": {"x_job": 1}},
+      {"en": "I have not decided yet", "ta": "இன்னும் முடிவு செய்யவில்லை", "w": {}}
+    ]},
+    {"question_id": 112, "kind": "interest", "question": "Would you enjoy managing people, like giving work to a team and solving their problems?", "question_ta": "ஒரு குழுவுக்கு வேலை பிரித்துக் கொடுத்து, அவர்கள் பிரச்சனைகளைத் தீர்ப்பது போல ஆட்களை நிர்வகிப்பது உனக்குப் பிடிக்குமா?", "scale": {"biz": 1, "p_lead": 0.8, "o_people": 0.5}},
+    {"question_id": 113, "kind": "skill", "question": "Do you check your work carefully so that there are no small mistakes in numbers or spelling?", "question_ta": "எண்களிலோ எழுத்துகளிலோ சிறு தவறுகூட இல்லாதபடி உன் வேலையை கவனமாகச் சரிபார்ப்பாயா?", "scale": {"a_detail": 1, "p_detail": 0.6, "biz": 0.4}},
+    {"question_id": 114, "kind": "interest", "question": "Would you like to know about company rules, contracts, and business laws?", "question_ta": "நிறுவன விதிகள், ஒப்பந்தங்கள், வணிகச் சட்டங்கள் பற்றித் தெரிந்துகொள்ள உனக்கு விருப்பமா?", "scale": {"law": 1, "biz": 0.6, "p_structure": 0.3}},
+    {"question_id": 115, "kind": "pressure", "question": "How do you feel about the fees and cost of studying?", "question_ta": "படிப்புக்கான கட்டணம் மற்றும் செலவு பற்றி நீ எப்படி உணர்கிறாய்?", "options": [
+      {"en": "Money is a big worry for me", "ta": "பணம் எனக்குப் பெரிய கவலை", "w": {"x_money": 1, "x_job": 0.5}},
+      {"en": "I want a course that gives me a job quickly", "ta": "சீக்கிரம் வேலை தரும் படிப்பு வேண்டும்", "w": {"x_money": 0.7, "x_job": 1}},
+      {"en": "I can study longer if it gives a good career", "ta": "நல்ல வேலை கிடைக்கும் என்றால் நீண்ட காலம் படிப்பேன்", "w": {"x_degree": 1}},
+      {"en": "Money is not a problem for me", "ta": "பணம் எனக்குப் பிரச்சனை இல்லை", "w": {}}
+    ]},
+    {"question_id": 116, "kind": "skill", "question": "Can you look at numbers or a table and find what is going up, going down, or going wrong?", "question_ta": "எண்களையோ அட்டவணையையோ பார்த்து எது ஏறுகிறது, இறங்குகிறது, தவறாக இருக்கிறது என்று கண்டுபிடிக்க முடியுமா?", "scale": {"a_logic": 0.8, "a_num": 0.8, "p_logic": 0.4}},
+    {"question_id": 117, "kind": "interest", "question": "Do you like to read about shares, mutual funds, gold, or insurance and how money grows?", "question_ta": "பங்குகள், mutual fund, தங்கம், காப்பீடு மற்றும் பணம் எப்படி வளர்கிறது என்பதைப் படிக்க உனக்குப் பிடிக்குமா?", "scale": {"biz": 1, "a_num": 0.5, "p_risk": 0.3}},
+    {"question_id": 118, "kind": "env", "question": "How do you like to work?", "question_ta": "நீ எப்படி வேலை செய்ய விரும்புகிறாய்?", "options": [
+      {"en": "Alone, with my own targets and schedule", "ta": "தனியாக, என் சொந்த இலக்கு மற்றும் நேரத்தோடு", "w": {"p_indep": 1, "o_deep": 0.5}},
+      {"en": "In a team, sharing work with others", "ta": "ஒரு குழுவில், மற்றவர்களுடன் வேலையைப் பகிர்ந்து", "w": {"o_people": 1, "p_social": 0.5}},
+      {"en": "As a leader who guides others", "ta": "மற்றவர்களை வழிநடத்தும் தலைவராக", "w": {"p_lead": 1, "o_resp": 0.5}},
+      {"en": "Any way is fine if the work is clear", "ta": "வேலை தெளிவாக இருந்தால் எப்படியும் பரவாயில்லை", "w": {"p_adapt": 1}}
+    ]},
+    {"question_id": 119, "kind": "skill", "question": "Can you explain an idea clearly in speech or in writing, like a short email or letter?", "question_ta": "ஒரு கருத்தை பேச்சிலோ சிறு மின்னஞ்சல், கடிதம் போன்ற எழுத்திலோ தெளிவாக விளக்க முடியுமா?", "scale": {"a_verbal": 1, "biz": 0.4, "media": 0.3}},
+    {"question_id": 120, "kind": "interest", "question": "Do you dream of starting your own business or shop one day?", "question_ta": "ஒரு நாள் சொந்தத் தொழில் அல்லது கடை தொடங்க நீ கனவு காண்கிறாயா?", "scale": {"entre": 1, "o_start": 0.8, "x_business": 0.5}},
+    {"question_id": 121, "kind": "skill", "question": "Do you plan your time, money, and tasks well, so that nothing is missed?", "question_ta": "எதுவும் விடுபடாதபடி உன் நேரம், பணம், வேலைகளை நன்றாகத் திட்டமிடுவாயா?", "scale": {"a_organise": 1, "p_structure": 0.6}},
+    {"question_id": 122, "kind": "path", "question": "Which long course sounds good to you?", "question_ta": "எந்த நீண்ட படிப்பு உனக்கு நன்றாகத் தோன்றுகிறது?", "options": [
+      {"en": "CA, to become a chartered accountant", "ta": "CA, பட்டயக் கணக்காளர் ஆவதற்கு", "w": {"x_degree": 1, "biz": 1, "a_num": 0.5}},
+      {"en": "Company Secretary or law studies", "ta": "Company Secretary அல்லது சட்டப் படிப்பு", "w": {"x_degree": 1, "law": 1}},
+      {"en": "MBA or a management course", "ta": "MBA அல்லது மேலாண்மைப் படிப்பு", "w": {"x_degree": 1, "biz": 0.7, "p_lead": 0.5}},
+      {"en": "I do not want a very long course", "ta": "மிக நீண்ட படிப்பு எனக்கு வேண்டாம்", "w": {"x_job": 1}}
+    ]},
+    {"question_id": 123, "kind": "skill", "question": "Do you stay calm when someone is angry or when there is a money problem?", "question_ta": "யாராவது கோபமாக இருக்கும்போதோ பணப் பிரச்சனை வரும்போதோ நீ அமைதியாக இருப்பாயா?", "scale": {"a_calm": 1, "p_pressure": 0.7}},
+    {"question_id": 124, "kind": "interest", "question": "Are you curious about why prices go up and down and how markets and trade work?", "question_ta": "விலைகள் ஏன் ஏறி இறங்குகின்றன, சந்தையும் வணிகமும் எப்படி வேலை செய்கின்றன என்பதை அறிய உனக்கு ஆர்வமா?", "scale": {"biz": 1, "o_ideas": 0.6, "a_logic": 0.4}},
+    {"question_id": 125, "kind": "pressure", "question": "How much do you fear choosing the wrong career?", "question_ta": "தவறான வேலையைத் தேர்ந்தெடுத்து விடுவோமோ என்று நீ எவ்வளவு பயப்படுகிறாய்?", "options": [
+      {"en": "A lot, I worry about it every day", "ta": "மிகவும், தினமும் கவலைப்படுகிறேன்", "w": {"x_fear": 1}},
+      {"en": "A little, but I can try and learn", "ta": "கொஞ்சம், ஆனாலும் முயற்சி செய்து கற்றுக்கொள்வேன்", "w": {"x_fear": 0.5, "a_learn": 0.5}},
+      {"en": "I can change my path if it goes wrong", "ta": "தவறாகப் போனால் என் பாதையை மாற்றிக்கொள்வேன்", "w": {"p_adapt": 1}},
+      {"en": "I never think about it", "ta": "அதைப் பற்றி நான் யோசிப்பதே இல்லை", "w": {}}
+    ]},
+    {"question_id": 126, "kind": "skill", "question": "Are you ready to learn new rules, like new tax rules or new computer software, again and again?", "question_ta": "புதிய வரி விதிகள் அல்லது புதிய கணினி மென்பொருள் போன்றவற்றை திரும்பத் திரும்பக் கற்றுக்கொள்ள நீ தயாரா?", "scale": {"a_learn": 1, "p_adapt": 0.5, "biz": 0.4}},
+    {"question_id": 127, "kind": "interest", "question": "Would you like to work in HR, finding the right people for jobs and helping staff?", "question_ta": "HR துறையில், வேலைக்குச் சரியான ஆட்களைக் கண்டுபிடித்து, ஊழியர்களுக்கு உதவும் வேலை செய்ய விரும்புவாயா?", "scale": {"biz": 1, "a_people": 0.6, "p_empathy": 0.5}},
+    {"question_id": 128, "kind": "skill", "question": "Can you lead a group in school or a program, and get everyone to do their part?", "question_ta": "பள்ளியிலோ ஒரு நிகழ்ச்சியிலோ ஒரு குழுவை வழிநடத்தி, எல்லோரும் தங்கள் பங்கைச் செய்ய வைக்க உன்னால் முடியுமா?", "scale": {"p_lead": 1, "a_people": 0.6, "a_organise": 0.4}},
+    {"question_id": 129, "kind": "env", "question": "Which kind of daily work would make you happiest?", "question_ta": "எந்த வகையான தினசரி வேலை உன்னை அதிகம் மகிழ்ச்சியாக்கும்?", "options": [
+      {"en": "Steady work with fixed hours and a fixed salary", "ta": "நிலையான நேரம் மற்றும் நிலையான சம்பளம் உள்ள வேலை", "w": {"p_structure": 1, "x_job": 0.5, "x_govt": 0.4}},
+      {"en": "Work with targets, where I earn more if I do more", "ta": "இலக்குகள் உள்ள வேலை, அதிகம் செய்தால் அதிகம் சம்பாதிக்கலாம்", "w": {"p_compete": 1, "biz": 0.6, "p_risk": 0.5}},
+      {"en": "Giving advice to people about money or business", "ta": "பணம் அல்லது தொழில் பற்றி மக்களுக்கு ஆலோசனை சொல்வது", "w": {"biz": 1, "o_people": 0.7, "o_teach": 0.5}},
+      {"en": "Running my own work, with risk and freedom", "ta": "ரிஸ்க் மற்றும் சுதந்திரத்துடன் என் சொந்த வேலையை நடத்துவது", "w": {"entre": 1, "p_risk": 1, "x_business": 0.5}}
+    ]},
+    {"question_id": 130, "kind": "path", "question": "What is your long-term plan for work and money?", "question_ta": "வேலை மற்றும் பணம் பற்றிய உன் நீண்ட காலத் திட்டம் என்ன?", "options": [
+      {"en": "Get a government or bank job", "ta": "அரசு அல்லது வங்கி வேலை பெறுவது", "w": {"x_govt": 1, "gov": 0.5, "biz": 0.5}},
+      {"en": "Work in a private company and grow up", "ta": "தனியார் நிறுவனத்தில் வேலை செய்து உயர்வது", "w": {"x_job": 1, "biz": 0.5}},
+      {"en": "Start my own business after some experience", "ta": "அனுபவம் பெற்ற பிறகு சொந்தத் தொழில் தொடங்குவது", "w": {"x_business": 1, "entre": 1}},
+      {"en": "Study higher, like CA, MBA, or a master's degree", "ta": "CA, MBA அல்லது முதுகலை போன்ற உயர்படிப்பு படிப்பது", "w": {"x_degree": 1}}
+    ]}
+  ]
+}

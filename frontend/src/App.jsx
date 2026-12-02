@@ -37,7 +37,7 @@ export default function App() {
   }
   const logout = () => { setToken(null); setUser(null); toast(t('வெளியேறினாய். மீண்டும் சந்திப்போம்!', 'Logged out. See you soon!')) }
 
-  if (view && view.t === 'quiz') return <QuizPage onClose={() => setView(null)} />
+  if (view && view.t === 'quiz') return <QuizPage onClose={() => setView(null)} lang={lang} setLang={setLang} />
 
   return (
     <>

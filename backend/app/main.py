@@ -10,7 +10,7 @@ from .db import Base, engine, get_db, SessionLocal
 from . import models as m
 from .security import hash_pw, check_pw, make_token, current_user
 from .seed import seed
-from .questions import QUESTIONS, public_questions
+from .bank import get_questions, public_questions, norm_stream
 from .scoring import valid_answers
 from .report import build_report
 
@@ -88,7 +88,7 @@ def scholarships(db: Session = Depends(get_db)): return all_rows(db, m.Scholarsh
 
 
 @app.get("/api/quiz/questions")
-def questions(): return public_questions()
+def questions(stream: str = ""): return public_questions(norm_stream(stream))
 
 
 # ---------- auth ----------
@@ -145,12 +145,14 @@ class QuizSubmit(BaseModel):
 
 @app.post("/api/quiz/submit")
 def quiz_submit(b: QuizSubmit, u: m.User = Depends(current_user), db: Session = Depends(get_db)):
-    ans = valid_answers(b.answers)
-    if len(ans) < len(QUESTIONS):
-        raise HTTPException(422, f"Please answer all {len(QUESTIONS)} questions ({len(ans)} answered).")
-    prof = {k: v.strip()[:300] for k, v in b.profile.items() if k in ("stream", "marks", "family", "concerns")}
-    prof.update(name=u.name, cls=u.qualification, location=u.village)
-    report = build_report(prof, ans)
+    stream = norm_stream(b.profile.get("stream"))
+    qs = get_questions(stream)
+    ans = valid_answers(b.answers, qs)
+    if len(ans) < len(qs):
+        raise HTTPException(422, f"Please answer all {len(qs)} questions ({len(ans)} answered).")
+    clean = {k: b.profile.get(k, "").strip()[:300] for k in ("marks", "family", "concerns", "subjects")}
+    prof = {**clean, "name": u.name, "cls": u.qualification, "location": u.village, "stream_raw": b.profile.get("stream", "")[:40]}
+    report = build_report(prof, ans, qs, stream)
     db.add(m.QuizResult(user_id=u.id, scores={"answers": {str(k): v for k, v in ans.items()}, "profile": prof, "report": report}))
     db.commit()
     return report

@@ -1,0 +1,125 @@
+{
+  "stream": "ARTS",
+  "questions": [
+    {"question_id": 101, "kind": "interest", "question": "Do you enjoy reading about history, old kings, and how countries are run?", "question_ta": "வரலாறு, பழைய அரசர்கள், நாடுகள் எப்படி நடத்தப்படுகின்றன என்று படிப்பது உனக்குப் பிடிக்குமா?", "scale": {"gov": 0.6, "o_ideas": 0.5, "a_verbal": 0.3}},
+    {"question_id": 102, "kind": "interest", "question": "Do you like to understand why people think and behave the way they do?", "question_ta": "மக்கள் ஏன் அப்படி யோசிக்கிறார்கள், நடந்துகொள்கிறார்கள் என்று புரிந்துகொள்ள உனக்கு ஆசையா?", "scale": {"edu": 1, "p_empathy": 0.6, "o_people": 0.5}},
+    {
+      "question_id": 103, "kind": "pressure",
+      "question": "Some people say Arts has fewer career options. How do you feel about this?",
+      "question_ta": "Arts படித்தால் வேலை வாய்ப்புகள் குறைவு என்று சிலர் சொல்கிறார்கள். இதைப் பற்றி உனக்கு என்ன தோன்றுகிறது?",
+      "options": [
+        {"en": "I am worried that I may not get a good job", "ta": "எனக்கு நல்ல வேலை கிடைக்காதோ என்று பயமாக இருக்கிறது", "w": {"x_fear": 1}},
+        {"en": "I know Arts has many careers and I want to find them", "ta": "Arts-ல் நிறைய வேலைகள் இருப்பது தெரியும், அவற்றைத் தேட விரும்புகிறேன்", "w": {"x_degree": 0.6}},
+        {"en": "I am not worried. I will work hard and make my own way", "ta": "எனக்குப் பயம் இல்லை. கடினமாக உழைத்து என் வழியை நானே உருவாக்குவேன்", "w": {"x_business": 0.5, "p_indep": 0.5}},
+        {"en": "I am not sure what jobs I can do after Arts", "ta": "Arts-க்குப் பிறகு என்ன வேலைகள் செய்யலாம் என்று எனக்குத் தெரியவில்லை", "w": {"x_fear": 0.6}}
+      ]
+    },
+    {"question_id": 104, "kind": "skill", "question": "Can you speak in front of many people, like in class or at a function, without much fear?", "question_ta": "வகுப்பிலோ விழாவிலோ நிறைய பேர் முன்னால் அதிகம் பயமில்லாமல் உன்னால் பேச முடியுமா?", "scale": {"a_people": 0.8, "p_lead": 0.6, "a_verbal": 0.6, "p_social": 0.5}},
+    {"question_id": 105, "kind": "interest", "question": "Do you enjoy reading and writing stories, poems, or articles?", "question_ta": "கதை, கவிதை, கட்டுரை படிப்பதும் எழுதுவதும் உனக்குப் பிடிக்குமா?", "scale": {"media": 1, "a_verbal": 0.8, "a_creative": 0.5}},
+    {
+      "question_id": 106, "kind": "env",
+      "question": "Where would you like to work every day?",
+      "question_ta": "தினமும் எங்கே வேலை செய்ய உனக்கு விருப்பம்?",
+      "options": [
+        {"en": "In a court or government office", "ta": "நீதிமன்றம் அல்லது அரசு அலுவலகத்தில்", "w": {"law": 0.6, "gov": 1, "p_structure": 0.5}},
+        {"en": "In a school or college with students", "ta": "மாணவர்களுடன் பள்ளி அல்லது கல்லூரியில்", "w": {"edu": 1, "o_teach": 0.6}},
+        {"en": "In a studio, media house, or on a stage", "ta": "ஸ்டுடியோ, மீடியா நிறுவனம் அல்லது மேடையில்", "w": {"media": 1, "design": 0.6}},
+        {"en": "In hotels or tourist places, meeting new people", "ta": "ஹோட்டல் அல்லது சுற்றுலா இடங்களில், புது மனிதர்களைச் சந்தித்து", "w": {"biz": 0.6, "entre": 0.5, "o_people": 1}}
+      ]
+    },
+    {"question_id": 107, "kind": "skill", "question": "Are you good at explaining things to others in simple words?", "question_ta": "மற்றவர்களுக்கு எளிய வார்த்தைகளில் விஷயங்களை விளக்குவதில் நீ திறமையானவனா?", "scale": {"a_verbal": 1, "o_teach": 0.6, "edu": 0.5}},
+    {"question_id": 108, "kind": "interest", "question": "Do you like learning new languages or speaking good English?", "question_ta": "புதிய மொழிகளைக் கற்கவோ நல்ல English பேசவோ உனக்கு விருப்பமா?", "scale": {"media": 0.7, "a_verbal": 1, "a_learn": 0.4}},
+    {
+      "question_id": 109, "kind": "path",
+      "question": "What would you like to study after school?",
+      "question_ta": "பள்ளிக்குப் பிறகு நீ என்ன படிக்க விரும்புகிறாய்?",
+      "options": [
+        {"en": "A BA degree like History, English, or Political Science", "ta": "History, English, Political Science போன்ற BA பட்டப்படிப்பு", "w": {"x_degree": 1, "gov": 0.4}},
+        {"en": "A law course like BA LLB", "ta": "BA LLB போன்ற சட்டப் படிப்பு", "w": {"x_degree": 1, "law": 1}},
+        {"en": "A short course in media, design, or hotel management", "ta": "மீடியா, டிசைன் அல்லது ஹோட்டல் மேனேஜ்மென்ட் போன்ற குறுகிய கால படிப்பு", "w": {"x_job": 0.6, "media": 0.5, "design": 0.5}},
+        {"en": "A teaching course like D.El.Ed or B.Ed", "ta": "D.El.Ed அல்லது B.Ed போன்ற ஆசிரியர் படிப்பு", "w": {"x_degree": 0.7, "edu": 1}}
+      ]
+    },
+    {"question_id": 110, "kind": "interest", "question": "Do you feel bad when someone is treated unfairly, and want to help them get justice?", "question_ta": "யாரையாவது அநியாயமாக நடத்தினால் உனக்கு வருத்தமாக இருந்து, அவர்களுக்கு நீதி கிடைக்க உதவ விரும்புவாயா?", "scale": {"law": 1, "p_empathy": 0.6, "o_resp": 0.4}},
+    {"question_id": 111, "kind": "skill", "question": "Can you write a clear letter, story, or post in good language?", "question_ta": "நல்ல மொழியில் தெளிவாக ஒரு கடிதம், கதை அல்லது பதிவு எழுத உன்னால் முடியுமா?", "scale": {"a_verbal": 1, "media": 0.6, "a_creative": 0.4}},
+    {"question_id": 112, "kind": "interest", "question": "Do you like watching the news and finding the truth behind a story?", "question_ta": "செய்திகள் பார்த்து, ஒரு விஷயத்தின் பின்னால் உள்ள உண்மையைக் கண்டுபிடிப்பது உனக்குப் பிடிக்குமா?", "scale": {"media": 1, "o_visible": 0.5, "a_verbal": 0.4}},
+    {"question_id": 113, "kind": "skill", "question": "Do you make your own videos, photos, or social media posts?", "question_ta": "நீ சொந்தமாக வீடியோ, போட்டோ அல்லது சமூக வலைதளப் பதிவுகள் செய்கிறாயா?", "scale": {"media": 1, "a_creative": 0.7, "a_tech": 0.4}},
+    {"question_id": 114, "kind": "interest", "question": "Do you enjoy drawing, music, dance, or acting?", "question_ta": "ஓவியம், இசை, நடனம் அல்லது நடிப்பு உனக்குப் பிடிக்குமா?", "scale": {"design": 0.7, "a_creative": 1, "media": 0.4}},
+    {
+      "question_id": 115, "kind": "pressure",
+      "question": "What does your family want you to choose for your future?",
+      "question_ta": "உன் எதிர்காலத்துக்கு உன் குடும்பம் எதைத் தேர்ந்தெடுக்க விரும்புகிறது?",
+      "options": [
+        {"en": "A safe government job", "ta": "பாதுகாப்பான அரசு வேலை", "w": {"x_family": 1, "x_govt": 0.6, "gov": 0.4}},
+        {"en": "A science or engineering course instead of Arts", "ta": "Arts-க்கு பதிலாக அறிவியல் அல்லது இன்ஜினியரிங் படிப்பு", "w": {"x_family": 1}},
+        {"en": "They are happy with whatever I choose", "ta": "நான் எதைத் தேர்ந்தெடுத்தாலும் அவர்களுக்குச் சம்மதம்", "w": {}},
+        {"en": "They want me to earn soon and help the family", "ta": "நான் சீக்கிரம் சம்பாதித்துக் குடும்பத்துக்கு உதவ வேண்டும் என்று விரும்புகிறார்கள்", "w": {"x_family": 0.7, "x_money": 0.7, "x_job": 1}}
+      ]
+    },
+    {"question_id": 116, "kind": "skill", "question": "Can you listen to a friend's problem calmly and help them feel better?", "question_ta": "நண்பனின் பிரச்சனையை அமைதியாகக் கேட்டு, அவன் மனம் நன்றாக இருக்க உன்னால் உதவ முடியுமா?", "scale": {"a_calm": 0.8, "p_empathy": 1, "edu": 0.6, "a_people": 0.5}},
+    {"question_id": 117, "kind": "interest", "question": "Would you like to become a teacher or a counsellor who helps students?", "question_ta": "மாணவர்களுக்கு உதவும் ஆசிரியராகவோ கவுன்சிலராகவோ ஆக உனக்கு விருப்பமா?", "scale": {"edu": 1, "o_teach": 0.8, "a_people": 0.5}},
+    {
+      "question_id": 118, "kind": "env",
+      "question": "What kind of work day do you like best?",
+      "question_ta": "எந்த மாதிரியான வேலை நாள் உனக்கு அதிகம் பிடிக்கும்?",
+      "options": [
+        {"en": "Fixed timing, clear rules, and a steady routine", "ta": "நிலையான நேரம், தெளிவான விதிகள், சீரான வேலை", "w": {"p_structure": 1, "gov": 0.5}},
+        {"en": "Meeting many new people every day", "ta": "தினமும் நிறைய புது மனிதர்களைச் சந்திப்பது", "w": {"o_people": 1, "p_social": 0.8}},
+        {"en": "Quiet time alone to think, write, or create", "ta": "தனியாக அமைதியாக யோசிக்க, எழுத அல்லது உருவாக்க நேரம்", "w": {"p_indep": 1, "o_deep": 0.6, "media": 0.4}},
+        {"en": "Different work and travel every day", "ta": "தினமும் வெவ்வேறு வேலை, பயணம்", "w": {"p_adapt": 1, "p_novelty": 0.8}}
+      ]
+    },
+    {"question_id": 119, "kind": "skill", "question": "Can you lead a group and make a plan for a school function or event?", "question_ta": "பள்ளி விழா அல்லது நிகழ்ச்சிக்கு ஒரு குழுவை வழிநடத்தி திட்டம் போட உன்னால் முடியுமா?", "scale": {"p_lead": 1, "a_organise": 0.8, "a_people": 0.5}},
+    {"question_id": 120, "kind": "interest", "question": "Would you like a job in tourism, hotels, or planning big events like weddings and festivals?", "question_ta": "சுற்றுலா, ஹோட்டல் அல்லது திருமணம், திருவிழா போன்ற பெரிய நிகழ்ச்சிகளைத் திட்டமிடும் வேலை உனக்குப் பிடிக்குமா?", "scale": {"biz": 0.6, "entre": 0.5, "o_people": 0.7}},
+    {
+      "question_id": 121, "kind": "path",
+      "question": "What is your goal after your degree?",
+      "question_ta": "பட்டம் முடிந்த பிறகு உன் இலக்கு என்ன?",
+      "options": [
+        {"en": "Study more, like MA, and then teach or do research", "ta": "MA போன்ற மேல்படிப்பு படித்து, பிறகு கற்பிக்க அல்லது ஆராய்ச்சி செய்ய", "w": {"x_degree": 1, "edu": 0.6}},
+        {"en": "Prepare for UPSC, TNPSC, or other government exams", "ta": "UPSC, TNPSC அல்லது மற்ற அரசுத் தேர்வுகளுக்குத் தயாராக", "w": {"x_govt": 1, "gov": 1}},
+        {"en": "Start my own work, like a studio, coaching centre, or event business", "ta": "ஸ்டுடியோ, கோச்சிங் சென்டர் அல்லது நிகழ்ச்சி நிறுவனம் போல சொந்தமாகத் தொடங்க", "w": {"x_business": 1, "entre": 1}},
+        {"en": "Get a job soon in a private company, media, or hotel", "ta": "தனியார் நிறுவனம், மீடியா அல்லது ஹோட்டலில் சீக்கிரம் வேலை பெற", "w": {"x_job": 1}}
+      ]
+    },
+    {"question_id": 122, "kind": "skill", "question": "Are you good at remembering facts, dates, names, and rules?", "question_ta": "உண்மைகள், தேதிகள், பெயர்கள், விதிகளை நினைவில் வைத்துக்கொள்வதில் நீ திறமையானவனா?", "scale": {"a_learn": 0.8, "a_detail": 0.5, "law": 0.4, "gov": 0.4}},
+    {"question_id": 123, "kind": "interest", "question": "Would you like to become an IAS or IPS officer or a government officer to serve the public?", "question_ta": "மக்களுக்குச் சேவை செய்ய IAS, IPS அல்லது அரசு அதிகாரியாக ஆக உனக்கு விருப்பமா?", "scale": {"gov": 1, "p_lead": 0.5, "o_resp": 0.5}},
+    {"question_id": 124, "kind": "skill", "question": "Can you put your point across with good reasons in a debate or discussion?", "question_ta": "விவாதத்தில் அல்லது பேச்சுவார்த்தையில் நல்ல காரணங்களோடு உன் கருத்தை எடுத்துச் சொல்ல உன்னால் முடியுமா?", "scale": {"a_logic": 0.6, "a_verbal": 1, "law": 0.7, "p_compete": 0.4}},
+    {
+      "question_id": 125, "kind": "pressure",
+      "question": "How much does money for fees and studies worry you?",
+      "question_ta": "படிப்புக்கும் கட்டணத்துக்கும் பணம் எவ்வளவு உன்னைக் கவலைப்படுத்துகிறது?",
+      "options": [
+        {"en": "A lot. We may not afford a long course", "ta": "ரொம்ப. நீண்ட படிப்புக்கு எங்களால் செலவு செய்ய முடியாது", "w": {"x_money": 1, "x_job": 0.5}},
+        {"en": "A little. I will try for a scholarship or education loan", "ta": "கொஞ்சம். உதவித்தொகை அல்லது கல்விக் கடனுக்கு முயற்சி செய்வேன்", "w": {"x_money": 0.5, "x_degree": 0.5}},
+        {"en": "Not much. My family can pay for my studies", "ta": "அதிகம் இல்லை. என் குடும்பம் என் படிப்புக்குச் செலவு செய்ய முடியும்", "w": {"x_degree": 0.6}},
+        {"en": "I want to earn while I study", "ta": "படித்துக்கொண்டே சம்பாதிக்க விரும்புகிறேன்", "w": {"x_money": 0.7, "x_job": 0.7}}
+      ]
+    },
+    {"question_id": 126, "kind": "skill", "question": "Are you good at making posters, decorations, or stage ideas?", "question_ta": "போஸ்டர், அலங்காரம் அல்லது மேடை ஐடியாக்கள் செய்வதில் நீ திறமையானவனா?", "scale": {"design": 0.8, "a_creative": 1}},
+    {"question_id": 127, "kind": "interest", "question": "Do you like helping poor people or solving problems in your village or town?", "question_ta": "ஏழைகளுக்கு உதவவோ உன் கிராமம் அல்லது ஊரின் பிரச்சனைகளைத் தீர்க்கவோ உனக்குப் பிடிக்குமா?", "scale": {"gov": 0.8, "edu": 0.3, "p_empathy": 0.8, "o_people": 0.5}},
+    {
+      "question_id": 128, "kind": "env",
+      "question": "Which type of team work do you prefer?",
+      "question_ta": "எந்த மாதிரியான குழு வேலை உனக்கு விருப்பம்?",
+      "options": [
+        {"en": "Leading and speaking to the group", "ta": "குழுவை வழிநடத்தி அவர்களிடம் பேசுவது", "w": {"p_lead": 1, "o_visible": 0.6}},
+        {"en": "Helping people one by one, in a quiet way", "ta": "ஒவ்வொருவருக்கும் அமைதியாக உதவுவது", "w": {"p_empathy": 1, "o_people": 0.6, "edu": 0.4}},
+        {"en": "Working behind the scenes, like writing, editing, or designing", "ta": "எழுதுவது, எடிட் செய்வது, டிசைன் செய்வது போல திரைக்குப் பின்னால் வேலை செய்வது", "w": {"o_ideas": 1, "media": 0.5, "design": 0.4}},
+        {"en": "Working in the field with villagers or the public", "ta": "கிராம மக்களுடன் அல்லது பொதுமக்களுடன் களத்தில் வேலை செய்வது", "w": {"gov": 0.8, "o_people": 0.6}}
+      ]
+    },
+    {"question_id": 129, "kind": "skill", "question": "Can you stay polite and smiling with all kinds of people, even when they are rude?", "question_ta": "மற்றவர்கள் முரட்டுத்தனமாக நடந்துகொண்டாலும், எல்லா வகை மனிதர்களிடமும் மரியாதையாகப் புன்னகையுடன் இருக்க உன்னால் முடியுமா?", "scale": {"a_calm": 0.8, "a_people": 0.8, "p_social": 0.5}},
+    {
+      "question_id": 130, "kind": "path",
+      "question": "How would you like to continue your studies?",
+      "question_ta": "உன் படிப்பை எப்படித் தொடர விரும்புகிறாய்?",
+      "options": [
+        {"en": "Full-time college for a degree", "ta": "பட்டத்துக்காக முழு நேரக் கல்லூரி", "w": {"x_degree": 1}},
+        {"en": "Short courses or a diploma to get a job soon", "ta": "சீக்கிரம் வேலை கிடைக்க குறுகிய கால படிப்பு அல்லது டிப்ளமோ", "w": {"x_job": 1}},
+        {"en": "Study part-time or at home while working", "ta": "வேலை செய்துகொண்டே பகுதி நேரமாக அல்லது வீட்டிலிருந்து படிப்பது", "w": {"x_job": 0.6, "x_money": 0.5}},
+        {"en": "Join coaching for government exams", "ta": "அரசுத் தேர்வுகளுக்கான கோச்சிங்கில் சேர்வது", "w": {"x_govt": 1, "gov": 0.5}}
+      ]
+    }
+  ]
+}

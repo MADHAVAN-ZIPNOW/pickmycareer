@@ -1,0 +1,265 @@
+{
+  "stream": "SCIENCE",
+  "questions": [
+    {
+      "question_id": 101,
+      "kind": "interest",
+      "question": "Do you enjoy learning how things work, like electricity, light, or motion?",
+      "question_ta": "மின்சாரம், ஒளி, இயக்கம் மாதிரி விஷயங்கள் எப்படி வேலை செய்கின்றன என்று தெரிந்துகொள்ள உனக்குப் பிடிக்குமா?",
+      "scale": {"sci": 1, "eng": 0.5, "o_ideas": 0.4}
+    },
+    {
+      "question_id": 102,
+      "kind": "skill",
+      "question": "Can you fix or connect simple electrical things, like a switch, a fan, or a phone charger?",
+      "question_ta": "ஸ்விட்ச், ஃபேன், போன் சார்ஜர் மாதிரியான சின்ன மின் பொருட்களை உன்னால் சரி செய்யவோ இணைக்கவோ முடியுமா?",
+      "scale": {"a_tech": 1, "eng": 0.7, "o_hands": 0.6}
+    },
+    {
+      "question_id": 103,
+      "kind": "interest",
+      "question": "Do you enjoy chemistry, like mixing things and seeing them change?",
+      "question_ta": "பொருட்களைக் கலந்து அவை மாறுவதைப் பார்க்கும் வேதியியல் (chemistry) உனக்குப் பிடிக்குமா?",
+      "scale": {"sci": 1, "a_detail": 0.3, "o_hands": 0.3}
+    },
+    {
+      "question_id": 104,
+      "kind": "env",
+      "question": "Which place would you like to work in every day?",
+      "question_ta": "தினமும் எந்த இடத்தில் வேலை செய்ய உனக்கு விருப்பம்?",
+      "options": [
+        {"en": "A lab with instruments and tests", "ta": "கருவிகளும் சோதனைகளும் உள்ள லேப்", "w": {"sci": 1, "o_deep": 0.5}},
+        {"en": "A hospital or clinic", "ta": "மருத்துவமனை அல்லது கிளினிக்", "w": {"health": 1, "o_people": 0.5}},
+        {"en": "An office with computers", "ta": "கம்ப்யூட்டர்கள் உள்ள ஆபீஸ்", "w": {"tech": 1, "a_tech": 0.4}},
+        {"en": "A factory, workshop, or building site", "ta": "ஃபேக்டரி, வொர்க்ஷாப் அல்லது கட்டுமான இடம்", "w": {"eng": 1, "o_hands": 0.6}}
+      ]
+    },
+    {
+      "question_id": 105,
+      "kind": "interest",
+      "question": "Are you curious about the human body, plants, and animals?",
+      "question_ta": "மனித உடல், செடிகள், விலங்குகள் பற்றி தெரிந்துகொள்ள உனக்கு ஆர்வம் உண்டா?",
+      "scale": {"health": 0.8, "sci": 0.6, "agri": 0.5}
+    },
+    {
+      "question_id": 106,
+      "kind": "skill",
+      "question": "Do you like practical work, like using tools and instruments in a lab?",
+      "question_ta": "லேப்பில் கருவிகளைப் பயன்படுத்தி செய்முறை வேலை செய்வது உனக்குப் பிடிக்குமா?",
+      "scale": {"o_hands": 1, "sci": 0.7, "a_detail": 0.4}
+    },
+    {
+      "question_id": 107,
+      "kind": "interest",
+      "question": "Do you enjoy solving maths problems?",
+      "question_ta": "கணக்குகளைப் போட்டு விடை கண்டுபிடிப்பது உனக்குப் பிடிக்குமா?",
+      "scale": {"a_num": 1, "a_logic": 0.6, "sci": 0.3}
+    },
+    {
+      "question_id": 108,
+      "kind": "path",
+      "question": "After Class 12, which exam would you like to try?",
+      "question_ta": "12-ஆம் வகுப்புக்குப் பிறகு எந்தத் தேர்வு எழுத உனக்கு விருப்பம்?",
+      "options": [
+        {"en": "JEE, for engineering", "ta": "JEE, இன்ஜினியரிங்குக்காக", "w": {"x_degree": 1, "eng": 1}},
+        {"en": "NEET, for medicine", "ta": "NEET, மருத்துவத்துக்காக", "w": {"x_degree": 1, "health": 1}},
+        {"en": "Research or science degree exams", "ta": "ஆராய்ச்சி அல்லது அறிவியல் டிகிரி தேர்வுகள்", "w": {"x_degree": 1, "sci": 1}},
+        {"en": "No big exam, I want a diploma or ITI", "ta": "பெரிய தேர்வு வேண்டாம், டிப்ளமா அல்லது ITI போதும்", "w": {"x_job": 1, "eng": 0.5}}
+      ]
+    },
+    {
+      "question_id": 109,
+      "kind": "interest",
+      "question": "Do you like making apps, websites, or games on a computer or phone?",
+      "question_ta": "கம்ப்யூட்டர் அல்லது போனில் ஆப், வெப்சைட் அல்லது கேம் உருவாக்க உனக்குப் பிடிக்குமா?",
+      "scale": {"tech": 1, "a_tech": 0.6, "o_ideas": 0.3}
+    },
+    {
+      "question_id": 110,
+      "kind": "skill",
+      "question": "Are you good at looking at numbers or a graph and finding a pattern?",
+      "question_ta": "எண்களையோ வரைபடத்தையோ பார்த்து அதில் உள்ள ஒழுங்கைக் கண்டுபிடிப்பதில் நீ திறமையானவனா?",
+      "scale": {"a_num": 1, "a_logic": 0.6, "sci": 0.3}
+    },
+    {
+      "question_id": 111,
+      "kind": "interest",
+      "question": "Does AI or robotics excite you?",
+      "question_ta": "AI அல்லது ரோபோக்கள் உனக்கு ஆர்வமாக இருக்கிறதா?",
+      "scale": {"tech": 0.8, "eng": 0.6, "o_ideas": 0.4}
+    },
+    {
+      "question_id": 112,
+      "kind": "pressure",
+      "question": "Your family wants you to become a doctor or an engineer. How do you feel?",
+      "question_ta": "உன் குடும்பம் நீ டாக்டர் அல்லது இன்ஜினியர் ஆக வேண்டும் என்று விரும்புகிறது. உனக்கு எப்படி இருக்கிறது?",
+      "options": [
+        {"en": "I also want the same thing", "ta": "எனக்கும் அதே விருப்பம்தான்", "w": {"x_degree": 1, "health": 0.4, "eng": 0.4}},
+        {"en": "I want something else, but I am afraid to say it", "ta": "எனக்கு வேறு விருப்பம், ஆனால் சொல்லப் பயமாக இருக்கிறது", "w": {"x_family": 1, "x_fear": 0.6}},
+        {"en": "I am not sure what I want", "ta": "எனக்கு என்ன வேண்டும் என்று தெரியவில்லை", "w": {"x_fear": 0.6}},
+        {"en": "I will talk to them and explain my choice", "ta": "நான் அவர்களிடம் பேசி என் விருப்பத்தைச் சொல்வேன்", "w": {"x_family": 0.5, "p_indep": 0.6}}
+      ]
+    },
+    {
+      "question_id": 113,
+      "kind": "interest",
+      "question": "Would you like a job where you treat or take care of sick people?",
+      "question_ta": "நோயாளிகளுக்குச் சிகிச்சை அளிக்கும் அல்லது அவர்களைக் கவனித்துக்கொள்ளும் வேலை உனக்குப் பிடிக்குமா?",
+      "scale": {"health": 1, "p_empathy": 0.6, "o_people": 0.4}
+    },
+    {
+      "question_id": 114,
+      "kind": "skill",
+      "question": "When an experiment or a program fails, do you try again and look for the reason?",
+      "question_ta": "ஒரு சோதனை அல்லது புரோகிராம் தோற்றால், மறுபடியும் முயற்சி செய்து காரணத்தைத் தேடுவாயா?",
+      "scale": {"a_learn": 0.8, "p_logic": 0.8, "o_deep": 0.5}
+    },
+    {
+      "question_id": 115,
+      "kind": "env",
+      "question": "How do you like to work?",
+      "question_ta": "எப்படி வேலை செய்ய உனக்குப் பிடிக்கும்?",
+      "options": [
+        {"en": "Alone and quietly on a hard problem", "ta": "தனியாக அமைதியாக ஒரு கடினமான பிரச்சினையில்", "w": {"p_indep": 1, "o_deep": 0.6}},
+        {"en": "In a small team on a project", "ta": "ஒரு சின்ன குழுவுடன் ஒரு புராஜெக்ட்டில்", "w": {"p_social": 1, "tech": 0.3}},
+        {"en": "Face to face with people I help", "ta": "நான் உதவும் மக்களை நேரில் பார்த்து", "w": {"o_people": 1, "health": 0.5}},
+        {"en": "Moving around, working with my hands", "ta": "நடமாடிக்கொண்டு, கைகளால் வேலை செய்து", "w": {"o_hands": 1, "eng": 0.5}}
+      ]
+    },
+    {
+      "question_id": 116,
+      "kind": "interest",
+      "question": "Do you like thinking about how to build bridges, buildings, or machines?",
+      "question_ta": "பாலம், கட்டடம், இயந்திரம் எப்படிக் கட்டுவது என்று யோசிக்க உனக்குப் பிடிக்குமா?",
+      "scale": {"eng": 1, "design": 0.4, "o_ideas": 0.3}
+    },
+    {
+      "question_id": 117,
+      "kind": "skill",
+      "question": "Are you good at solving puzzles step by step?",
+      "question_ta": "புதிர்களை படிப்படியாக யோசித்துத் தீர்ப்பதில் நீ திறமையானவனா?",
+      "scale": {"a_logic": 1, "p_logic": 0.6, "tech": 0.3}
+    },
+    {
+      "question_id": 118,
+      "kind": "interest",
+      "question": "Do you care about nature, clean water, and pollution?",
+      "question_ta": "இயற்கை, சுத்தமான தண்ணீர், மாசு பற்றி உனக்கு அக்கறை உண்டா?",
+      "scale": {"agri": 1, "sci": 0.4, "o_resp": 0.3}
+    },
+    {
+      "question_id": 119,
+      "kind": "path",
+      "question": "What would you like to do after school?",
+      "question_ta": "பள்ளிப் படிப்புக்குப் பிறகு என்ன செய்ய உனக்கு விருப்பம்?",
+      "options": [
+        {"en": "B.Sc or B.E degree, then higher studies", "ta": "B.Sc அல்லது B.E டிகிரி, பிறகு மேற்படிப்பு", "w": {"x_degree": 1, "sci": 0.5}},
+        {"en": "A short course and a job soon", "ta": "ஒரு சின்ன கோர்ஸ் முடித்து சீக்கிரம் வேலை", "w": {"x_job": 1}},
+        {"en": "Prepare for a government job", "ta": "அரசு வேலைக்குத் தயாராவேன்", "w": {"x_govt": 1, "gov": 0.6}},
+        {"en": "Start my own lab, shop, or startup", "ta": "என் சொந்த லேப், கடை அல்லது ஸ்டார்ட்அப் தொடங்குவேன்", "w": {"x_business": 1, "entre": 0.7}}
+      ]
+    },
+    {
+      "question_id": 120,
+      "kind": "skill",
+      "question": "Can you do your work carefully and write exact measurements?",
+      "question_ta": "வேலையை கவனமாகச் செய்து சரியான அளவுகளை எழுத உன்னால் முடியுமா?",
+      "scale": {"a_detail": 1, "p_detail": 0.6, "sci": 0.3}
+    },
+    {
+      "question_id": 121,
+      "kind": "interest",
+      "question": "Would you like to protect computers and networks from hackers?",
+      "question_ta": "ஹேக்கர்களிடமிருந்து கம்ப்யூட்டர்களையும் நெட்வொர்க்குகளையும் பாதுகாக்கும் வேலை உனக்குப் பிடிக்குமா?",
+      "scale": {"tech": 1, "a_logic": 0.4, "p_detail": 0.3}
+    },
+    {
+      "question_id": 122,
+      "kind": "skill",
+      "question": "Do you learn new apps and computer things quickly by yourself?",
+      "question_ta": "புதிய ஆப்கள், கம்ப்யூட்டர் விஷயங்களை நீயே சீக்கிரம் கற்றுக்கொள்வாயா?",
+      "scale": {"a_tech": 1, "a_learn": 0.6, "tech": 0.4}
+    },
+    {
+      "question_id": 123,
+      "kind": "pressure",
+      "question": "How do you feel about tough exams like JEE or NEET?",
+      "question_ta": "JEE அல்லது NEET மாதிரி கடினமான தேர்வுகளைப் பற்றி உனக்கு எப்படி இருக்கிறது?",
+      "options": [
+        {"en": "I am afraid I will fail", "ta": "நான் தோற்றுவிடுவேனோ என்று பயமாக இருக்கிறது", "w": {"x_fear": 1}},
+        {"en": "I am ready to work very hard for it", "ta": "அதற்காக நான் கடினமாக உழைக்கத் தயார்", "w": {"x_degree": 1, "p_compete": 1}},
+        {"en": "It is too much pressure, I prefer another way", "ta": "அது அதிக அழுத்தம், வேறு வழி எனக்குப் பிடிக்கும்", "w": {"x_job": 0.8, "x_fear": 0.4}},
+        {"en": "I have not thought about it yet", "ta": "இன்னும் அதைப் பற்றி யோசிக்கவில்லை", "w": {}}
+      ]
+    },
+    {
+      "question_id": 124,
+      "kind": "interest",
+      "question": "Would you like to do research and find something new that nobody knew before?",
+      "question_ta": "இதுவரை யாருக்கும் தெரியாத புதிய விஷயத்தை ஆராய்ச்சி செய்து கண்டுபிடிக்க உனக்குப் பிடிக்குமா?",
+      "scale": {"sci": 1, "o_deep": 0.6, "o_ideas": 0.5}
+    },
+    {
+      "question_id": 125,
+      "kind": "skill",
+      "question": "Can you stay calm when someone is hurt or in trouble?",
+      "question_ta": "யாராவது அடிபட்டாலோ சிக்கலில் இருந்தாலோ நீ அமைதியாக இருக்க முடியுமா?",
+      "scale": {"a_calm": 1, "p_empathy": 0.5, "health": 0.4}
+    },
+    {
+      "question_id": 126,
+      "kind": "env",
+      "question": "What kind of workday would you like?",
+      "question_ta": "எப்படிப்பட்ட வேலை நாள் உனக்குப் பிடிக்கும்?",
+      "options": [
+        {"en": "The same routine with fixed hours", "ta": "நிலையான நேரத்துடன் ஒரே மாதிரியான வேலை", "w": {"p_structure": 1, "o_resp": 0.4}},
+        {"en": "A new problem to solve every day", "ta": "தினமும் தீர்க்க ஒரு புதிய பிரச்சினை", "w": {"p_novelty": 1, "o_ideas": 0.5}},
+        {"en": "Helping people who need me urgently", "ta": "அவசரமாக என் உதவி தேவைப்படும் மக்களுக்கு உதவுவது", "w": {"p_pressure": 1, "health": 0.6}},
+        {"en": "Travelling and working outdoors", "ta": "பயணம் செய்து வெளியில் வேலை செய்வது", "w": {"p_adapt": 1, "agri": 0.5, "eng": 0.3}}
+      ]
+    },
+    {
+      "question_id": 127,
+      "kind": "skill",
+      "question": "Can you explain a science idea so that your friend understands it well?",
+      "question_ta": "ஒரு அறிவியல் விஷயத்தை உன் நண்பனுக்கு நன்றாகப் புரியும்படி விளக்க முடியுமா?",
+      "scale": {"a_verbal": 0.8, "o_teach": 0.7, "edu": 0.4}
+    },
+    {
+      "question_id": 128,
+      "kind": "skill",
+      "question": "Which way of learning suits you best?",
+      "question_ta": "எந்த முறையில் கற்றுக்கொள்வது உனக்கு மிகவும் ஏற்றது?",
+      "options": [
+        {"en": "Doing it myself with my hands", "ta": "நானே கைகளால் செய்து பார்த்து", "w": {"o_hands": 1, "eng": 0.4}},
+        {"en": "Reading books and understanding the theory", "ta": "புத்தகம் படித்து தியரியைப் புரிந்துகொண்டு", "w": {"o_ideas": 1, "sci": 0.4}},
+        {"en": "Doing experiments and checking the results", "ta": "சோதனைகள் செய்து முடிவுகளைப் பார்த்து", "w": {"sci": 1, "a_detail": 0.5}},
+        {"en": "Watching videos and trying on a computer", "ta": "வீடியோ பார்த்து கம்ப்யூட்டரில் முயற்சி செய்து", "w": {"tech": 1, "a_tech": 0.6}}
+      ]
+    },
+    {
+      "question_id": 129,
+      "kind": "path",
+      "question": "How long would you like to study?",
+      "question_ta": "எவ்வளவு காலம் படிக்க உனக்கு விருப்பம்?",
+      "options": [
+        {"en": "Up to Masters or PhD", "ta": "மாஸ்டர்ஸ் அல்லது PhD வரை", "w": {"x_degree": 1, "sci": 0.6}},
+        {"en": "A 3 or 4 year degree is enough", "ta": "3 அல்லது 4 வருட டிகிரி போதும்", "w": {"x_degree": 0.7, "x_job": 0.4}},
+        {"en": "A diploma or ITI, then a job", "ta": "டிப்ளமா அல்லது ITI, பிறகு வேலை", "w": {"x_job": 1, "eng": 0.6}},
+        {"en": "Learn skills online and start earning", "ta": "ஆன்லைனில் திறமைகளைக் கற்று சம்பாதிக்கத் தொடங்குவேன்", "w": {"x_business": 0.7, "x_job": 0.6, "tech": 0.5}}
+      ]
+    },
+    {
+      "question_id": 130,
+      "kind": "pressure",
+      "question": "If the fees for your course are very high, what will you do?",
+      "question_ta": "உன் கோர்ஸுக்கான கட்டணம் மிக அதிகமாக இருந்தால் என்ன செய்வாய்?",
+      "options": [
+        {"en": "Look for a scholarship or an education loan", "ta": "ஸ்காலர்ஷிப் அல்லது கல்விக் கடன் தேடுவேன்", "w": {"x_money": 1, "x_degree": 0.6}},
+        {"en": "Choose a cheaper course", "ta": "குறைந்த கட்டணமுள்ள கோர்ஸைத் தேர்ந்தெடுப்பேன்", "w": {"x_money": 1, "x_job": 0.5}},
+        {"en": "Work first and study later", "ta": "முதலில் வேலை செய்து, பிறகு படிப்பேன்", "w": {"x_money": 0.8, "x_job": 1}},
+        {"en": "My family can manage it", "ta": "என் குடும்பம் சமாளித்துவிடும்", "w": {}}
+      ]
+    }
+  ]
+}
