@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { api, setToken, hasToken } from './api.js'
-import { B, AuthModal, Quiz } from './parts.jsx'
+import { B, AuthModal } from './parts.jsx'
+import { QuizPage } from './Assessment.jsx'
 import { Header, Hero } from './Chrome.jsx'
 import { t, tr, feeText, loadLang, saveLang } from './lang.js'
 
@@ -36,6 +37,8 @@ export default function App() {
   }
   const logout = () => { setToken(null); setUser(null); toast(t('வெளியேறினாய். மீண்டும் சந்திப்போம்!', 'Logged out. See you soon!')) }
 
+  if (view && view.t === 'quiz') return <QuizPage onClose={() => setView(null)} />
+
   return (
     <>
       <Header user={user} lang={lang} setLang={setLang} logout={logout} login={() => setAuthOpen(true)} />
@@ -58,7 +61,6 @@ function Shell({ onClose, children }) {
 
 function Panel({ view, setView, toast }) {
   const close = () => setView(null)
-  if (view.t === 'quiz') return <Quiz onClose={close} />
   if (view.t === 'careers') return <Careers close={close} setView={setView} />
   if (view.t === 'career') return <CareerDetail id={view.id} close={close} setView={setView} />
   if (view.t === 'experts') return <Experts close={close} />
