@@ -58,53 +58,25 @@ export function OrbitPanel() {
   )
 }
 
-/** Right: a fast rocket that climbs as the student answers. Animation only, no text. */
+/** Right: the Jarvis rocket (animated GIF) that climbs slowly as the student answers. Animation only, no text. */
 export function RocketPanel({ pct = 0 }) {
-  const y = 520 - Math.min(1, Math.max(0, pct / 100)) * 330
+  const top = 60 - Math.min(1, Math.max(0, pct / 100)) * 40
   const stars = Array.from({ length: 24 }, (_, i) => [(i * 71) % 300, (i * 47) % 640, i % 3 ? 1.1 : 1.9])
-  const streaks = Array.from({ length: 16 }, (_, i) => ({ x: 14 + ((i * 53) % 272), len: 40 + ((i * 29) % 70), t: 0.7 + (i % 5) * 0.22, d: -((i * 0.37) % 2) }))
+  const streaks = Array.from({ length: 8 }, (_, i) => ({ x: 20 + ((i * 97) % 262), len: 36 + ((i * 29) % 50), t: 3.2 + (i % 4) * 0.9, d: -((i * 0.9) % 4) }))
   return (
-    <div className="sa" aria-hidden="true">
-      <svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice" shapeRendering="geometricPrecision">
+    <div className="sa sa-rocket" aria-hidden="true">
+      <svg viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4C1D95" /><stop offset=".5" stopColor="#7C3AED" /><stop offset="1" stopColor="#EC4899" /></linearGradient>
-          <linearGradient id="rbody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#06080F" /><stop offset=".4" stopColor="#3B4658" /><stop offset=".62" stopColor="#1B2230" /><stop offset="1" stopColor="#06080F" /></linearGradient>
-          <linearGradient id="rfin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0B0F1A" /><stop offset="1" stopColor="#2A3345" /></linearGradient>
-          <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset=".25" stopColor="#BAE6FD" /><stop offset=".6" stopColor="#60A5FA" /><stop offset="1" stopColor="#8B5CF6" stopOpacity="0" /></linearGradient>
-          <radialGradient id="rg"><stop offset="0" stopColor="#FDE68A" stopOpacity=".55" /><stop offset="1" stopColor="#F472B6" stopOpacity="0" /></radialGradient>
-          <filter id="rblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" /></filter>
         </defs>
         <rect x="-60" width="420" height="640" fill="url(#rb)" />
         <g>
-          <animateTransform attributeName="transform" type="translate" from="0 0" to="0 640" dur="3.2s" repeatCount="indefinite" />
-          {[0, -640].map((o) => <g key={o} transform={`translate(0 ${o})`}>{stars.map(([x, yy, r], i) => <circle key={i} cx={x} cy={yy} r={r} fill="#fff" opacity=".9" />)}</g>)}
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="0 640" dur="14s" repeatCount="indefinite" />
+          {[0, -640].map((o) => <g key={o} transform={`translate(0 ${o})`}>{stars.map(([x, yy, r], i) => <circle key={i} cx={x} cy={yy} r={r} fill="#fff" opacity=".85" />)}</g>)}
         </g>
-        {streaks.map((k, i) => <line key={i} x1={k.x} y1="0" x2={k.x} y2={k.len} stroke="#fff" strokeWidth="1.6" strokeLinecap="round" className="streak" style={{ '--t': k.t + 's', animationDelay: k.d + 's' }} />)}
-        <g className="rocket" style={{ transform: `translate(150px, ${y}px)` }}>
-          <circle r="120" cy="10" fill="url(#rg)" className="glow2" />
-          <g className="shake">
-            <g transform="scale(1.7)">
-              <g className="flame">
-                <path d="M-14 30 Q0 118 14 30Z" fill="#8B5CF6" opacity=".55" filter="url(#rblur)" />
-                <path d="M-10 30 Q0 100 10 30Z" fill="url(#fl)" />
-                <path d="M-5.5 30 Q0 72 5.5 30Z" fill="#fff" />
-              </g>
-              {[[-7, 70], [6, 84], [-3, 98], [9, 64]].map(([px, py], i) => <circle key={i} cx={px} cy={py} r={2.2 - i * 0.25} fill="#E0F2FE" className="spark" style={{ animationDelay: i * 0.12 + 's' }} />)}
-              <path d="M-14 12 L-30 40 L-14 31Z" fill="url(#rfin)" /><path d="M14 12 L30 40 L14 31Z" fill="url(#rfin)" />
-              <path d="M-14 31 L-30 40 L-27.5 37 L-14 28Z M14 31 L30 40 L27.5 37 L14 28Z" fill="#F97316" opacity=".95" />
-              <rect x="-21" y="-8" width="8" height="15" rx="2.2" fill="#111827" /><rect x="13" y="-8" width="8" height="15" rx="2.2" fill="#111827" />
-              <rect x="-21" y="-8" width="8" height="2.6" rx="1.3" fill="#374151" /><rect x="13" y="-8" width="8" height="2.6" rx="1.3" fill="#374151" />
-              <rect x="-9.5" y="27" width="19" height="7" rx="2" fill="#05070C" /><rect x="-9.5" y="27" width="19" height="1.6" fill="#475569" />
-              <path d="M0 -56 C13 -42 16 -16 14.5 28 L-14.5 28 C-16 -16 -13 -42 0 -56Z" fill="url(#rbody)" />
-              <path d="M0 -56 C13 -42 16 -16 14.5 28" fill="none" stroke="#7DD3FC" strokeOpacity=".55" strokeWidth="1.1" />
-              <path d="M-14.8 -16 L14.8 -16 L15 -8 L-15 -8Z" fill="#F97316" /><path d="M-15 -8 L15 -8 L15.1 -5.6 L-15.1 -5.6Z" fill="#DC2626" /><path d="M-14.7 -18 L14.7 -18 L14.8 -16 L-14.8 -16Z" fill="#FDBA74" />
-              <path d="M-14.5 14 L14.5 14" stroke="#4B5563" strokeWidth=".8" /><path d="M-14.4 21 L14.4 21" stroke="#4B5563" strokeWidth=".8" />
-              <ellipse cx="-6.5" cy="-24" rx="2.6" ry="17" fill="#fff" opacity=".2" />
-              <circle cx="0" cy="-32" r="5" fill="#0F172A" stroke="#94A3B8" strokeWidth="1.2" /><circle cx="0" cy="-32" r="3.2" fill="#38BDF8" /><circle cx="-1" cy="-33" r="1" fill="#fff" />
-            </g>
-          </g>
-        </g>
+        {streaks.map((k, i) => <line key={i} x1={k.x} y1="0" x2={k.x} y2={k.len} stroke="#fff" strokeWidth="1.4" strokeLinecap="round" className="streak" style={{ '--t': k.t + 's', animationDelay: k.d + 's' }} />)}
       </svg>
+      <div className="rk-wrap" style={{ top: top + '%' }}><img src="/rocket.gif" alt="" className="rk-img" /></div>
     </div>
   )
 }
