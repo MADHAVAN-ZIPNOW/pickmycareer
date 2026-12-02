@@ -41,7 +41,6 @@ const Sec = ({ id, n, title, sub, icon, children }) => (
   </section>
 )
 const List = ({ items, ordered }) => { const L = ordered ? 'ol' : 'ul'; return <L className="rl">{items.map((x, i) => <li key={i}>{x}</li>)}</L> }
-const NAV = ['Snapshot', 'Strengths', 'Interests', 'Personality', 'Aptitude', 'Stream fit', 'Scores', 'Top 8', 'Explore', 'Careful', 'Education', '6-month plan', 'Parents', 'Final']
 const Quote = ({ e }) => <li>“{e.question.replace(/\?$/, '')}?” <b>→ {e.answer}</b></li>
 
 function Career({ c, i }) {
@@ -136,7 +135,6 @@ export function Report({ rep, onRetake, onHome }) {
         </div>
       </div>
 
-      <nav className="rnav no-print">{NAV.map((x, i) => <a key={x} href={'#r' + (i + 1)} onClick={(e) => { e.preventDefault(); document.getElementById('r' + (i + 1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>{x}</a>)}</nav>
 
       <Sec id="1" n="1" icon="🌟" title="Career Snapshot">
         <p className="rlead">{sn.summary}</p>

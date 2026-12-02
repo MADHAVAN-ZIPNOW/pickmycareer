@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from './api.js'
 import { t } from './lang.js'
 import { Report } from './Report.jsx'
-import { RoadArt, IconsArt, Blobs } from './Art.jsx'
+import { BenefitsPanel, ProgressPanel, Blobs } from './Art.jsx'
 
 const SECTION_INFO = {
   Orientation: ['🧭', 'How you like to work', 'நீ எப்படி வேலை செய்ய விரும்புகிறாய்'],
@@ -86,7 +86,7 @@ export function QuizPage({ onClose, lang, setLang }) {
       </header>
 
       <div className={'alayout' + (side ? ' withside' : '')}>
-        {side && <aside className="aside"><RoadArt step={stage === 'ask' ? Math.min(secIdx, 3) : 0} /></aside>}
+        {side && <aside className="aside"><BenefitsPanel ta={ta} /></aside>}
 
         <main className={'amain' + (stage === 'done' ? ' wide' : '')}>
           {err && <div className="err" role="alert">⚠ {err}</div>}
@@ -139,7 +139,7 @@ export function QuizPage({ onClose, lang, setLang }) {
           {stage === 'done' && rep && <Report rep={rep} onRetake={restart} onHome={onClose} />}
         </main>
 
-        {side && <aside className="aside"><IconsArt tip={stage === 'ask' && q ? TIPS[q.section][ta ? 1 : 0] : t('உன் எதிர்காலம் ஒரு சிறிய படியில் தொடங்குகிறது.', 'Your future starts with one small step.')} count={answered} total={total} /></aside>}
+        {side && <aside className="aside"><ProgressPanel ta={ta} sections={sections.length ? sections.map((k) => ({ key: k, label: ta ? SECTION_INFO[k][2] : k })) : ['Orientation', 'Interest', 'Personality', 'Aptitude'].map((k) => ({ key: k, label: ta ? SECTION_INFO[k][2] : k }))} secIdx={stage === 'ask' ? secIdx : -1} answered={answered} total={total} tip={stage === 'ask' && q ? TIPS[q.section][ta ? 1 : 0] : t('உன் எதிர்காலம் ஒரு சிறிய படியில் தொடங்குகிறது.', 'Your future starts with one small step.')} /></aside>}
       </div>
     </div>
   )

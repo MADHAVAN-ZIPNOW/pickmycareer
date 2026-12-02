@@ -6,39 +6,38 @@ export const CL_GRAD = {
   gov: ['#0F766E', '#5EEAD4'], edu: ['#EA580C', '#FDBA74'], eng: ['#475569', '#94A3B8'], sci: ['#2563EB', '#67E8F9'], agri: ['#15803D', '#86EFAC'], entre: ['#DC2626', '#FCA5A5'],
 }
 
-/** Winding "career road" with milestones, drawn as an animated SVG. `step` 0-3 lights up milestones. */
-export function RoadArt({ step = 0 }) {
-  const stops = [[60, 520, '🧭'], [170, 390, '💡'], [70, 250, '🧩'], [170, 120, '🎯']]
+const Tick = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
+
+/** Left panel: photo + what the student gets. Plain, professional, no animation. */
+export function BenefitsPanel({ ta }) {
+  const items = ta
+    ? ['உனக்கான 14 பகுதி தொழில் அறிக்கை', 'உனக்குப் பொருந்தும் 8 தொழில்கள்', 'உன் பிரிவுக்கான வழிகாட்டல்', '6 மாத செயல் திட்டம்', 'முற்றிலும் இலவசம்']
+    : ['Personal 14-section career report', 'Top 8 careers matched to you', 'Guidance for your own stream', '6-month action plan', '100% free']
   return (
-    <div className="sart sart-left" aria-hidden="true">
-      <svg viewBox="0 0 240 620" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6366F1" /><stop offset=".55" stopColor="#A78BFA" /><stop offset="1" stopColor="#FDE68A" /></linearGradient>
-        </defs>
-        <rect width="240" height="620" fill="url(#sky)" />
-        <circle cx="190" cy="60" r="34" fill="#FEF08A" opacity=".95" className="sun" />
-        <g fill="#fff" opacity=".8"><ellipse cx="50" cy="80" rx="34" ry="12" className="cloud" /><ellipse cx="85" cy="70" rx="24" ry="10" className="cloud" /><ellipse cx="170" cy="190" rx="30" ry="10" className="cloud c2" /></g>
-        <path d="M0 560 Q120 520 240 570 L240 620 L0 620Z" fill="#34D399" opacity=".85" />
-        <path d="M60 560 C 30 480, 200 450, 170 390 S 30 300, 70 250 S 200 190, 170 120 S 120 60, 130 20" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round" opacity=".5" />
-        <path d="M60 560 C 30 480, 200 450, 170 390 S 30 300, 70 250 S 200 190, 170 120 S 120 60, 130 20" fill="none" stroke="#312E81" strokeWidth="3" strokeDasharray="8 10" strokeLinecap="round" className="dash" />
-        {stops.map(([x, y, e], i) => (
-          <g key={i} className={'stop' + (i <= step ? ' on' : '')}>
-            <circle cx={x} cy={y} r="24" fill={i <= step ? '#fff' : 'rgba(255,255,255,.55)'} stroke="#312E81" strokeWidth="3" />
-            <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="central" fontSize="22">{e}</text>
-          </g>))}
-        <text x="120" y="598" textAnchor="middle" fontSize="13" fontWeight="700" fill="#064E3B">Your journey ➜</text>
-      </svg>
+    <div className="sp">
+      <img src="/hero.jpg" alt="" className="sp-photo" />
+      <h4>{ta ? 'இந்த மதிப்பீட்டில் உனக்குக் கிடைப்பவை' : 'What you get'}</h4>
+      <ul className="sp-list">{items.map((x) => <li key={x}><span><Tick /></span>{x}</li>)}</ul>
+      <p className="sp-note">🔒 {ta ? 'உன் பதில்கள் பாதுகாப்பானவை. வழிகாட்டலுக்கு மட்டுமே பயன்படும்.' : 'Your answers are private and used only for your guidance.'}</p>
     </div>
   )
 }
 
-const FLOAT = ['💻', '🩺', '⚖️', '🎨', '🚀', '🔬', '🎓', '⚙️', '📊', '🌱']
-/** Floating career icons + a short encouragement. */
-export function IconsArt({ tip, count, total }) {
+/** Right panel: live progress by section + a tip. */
+export function ProgressPanel({ sections, secIdx, answered, total, tip, ta }) {
+  const pct = Math.round((answered / total) * 100), r = 38, c = 2 * Math.PI * r
   return (
-    <div className="sart sart-right" aria-hidden="true">
-      <div className="bubbles">{FLOAT.map((e, i) => <span key={i} style={{ '--d': i * 0.55 + 's', '--x': (i % 2 ? 62 : 14) + (i % 3) * 8 + '%', '--y': 6 + i * 9.2 + '%' }}>{e}</span>)}</div>
-      <div className="tipbox"><small>{count}/{total}</small><p>{tip}</p></div>
+    <div className="sp">
+      <h4>{ta ? 'உன் முன்னேற்றம்' : 'Your progress'}</h4>
+      <div className="sp-ring">
+        <svg width="108" height="108" viewBox="0 0 108 108"><circle cx="54" cy="54" r={r} fill="none" stroke="#E2E8F0" strokeWidth="10" />
+          <circle cx="54" cy="54" r={r} fill="none" stroke="#6366F1" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(pct / 100) * c} ${c}`} transform="rotate(-90 54 54)" style={{ transition: 'stroke-dasharray .4s' }} />
+          <text x="54" y="54" textAnchor="middle" dominantBaseline="central" fontWeight="800" fontSize="22" fill="#312E81">{pct}%</text></svg>
+        <small>{answered} / {total} {ta ? 'பதில்கள்' : 'answered'}</small>
+      </div>
+      <ol className="sp-steps">{sections.map((s, k) => (
+        <li key={s.key} className={k < secIdx ? 'done' : k === secIdx ? 'on' : ''}><span>{k < secIdx ? <Tick /> : k + 1}</span>{s.label}</li>))}</ol>
+      <p className="sp-tip">💡 {tip}</p>
     </div>
   )
 }
