@@ -188,3 +188,28 @@ html.apage-fit,html.apage-fit body{height:100%;overflow:hidden!important}
   .rgrid3,.rgrid2{grid-template-columns:1fr}
   .rtime{grid-template-columns:1fr}
 }
+
+/* ===== phones: tighter report (less nested padding, smaller gaps) ===== */
+@media(max-width:600px){
+  .amain.wide{padding:8px 6px 32px}
+  .report{font-size:14.5px;line-height:1.5}
+  .rhero{padding:16px 14px;margin-bottom:0}.rinfo{margin:14px 0;gap:8px}.rinfo div{padding:8px 10px}
+  .rsec{padding:12px 10px;margin:8px 0;border-radius:16px}
+  .rsec-h{margin-bottom:10px}.rsec-h>span{width:34px;height:34px;font-size:16px}.rsec-h h2{font-size:17px;line-height:1.25}.rsec-h p{font-size:12.5px;line-height:1.35}
+  .rgrid3,.rgrid2,.rgrid-c{gap:10px;margin:8px 0}
+  .rcard{padding:10px 12px}.rcard p{margin-top:4px;font-size:14px}
+  .rtile{flex-direction:row;align-items:center;gap:10px;padding:10px}.rtile svg{width:54px;height:54px}.rtile p{font-size:13px;line-height:1.35}
+  .rl{padding-left:18px;margin:4px 0}.rl li{margin:3px 0}
+  .report h4{margin:12px 0 4px}.report h5{margin:10px 0 3px}
+  .tier{margin:12px 0 8px;font-size:16px}
+  .ccard{border-radius:16px}.ccard header{padding:10px 12px;gap:10px}.ccard header b{font-size:16px}.cico{width:40px;height:40px;font-size:22px;border-radius:12px}.cscore svg{width:52px;height:52px}
+  .cbody{padding:2px 10px 12px;gap:2px}.cbody p{font-size:13.5px}
+  .evid{padding:8px;margin:8px 0}.ev-t{margin-top:8px;font-size:13px}.ev-l{padding:6px 8px;margin-top:4px;font-size:13px}
+  .diff{padding:8px 10px}.step{padding:8px 10px;font-size:13.5px}
+  .rtime>div{padding:12px}.rtime{gap:10px;margin:10px 0}
+  .rfinal,.rclose{padding:12px 14px;font-size:15px}
+  .rpers{padding:10px}.rpers p{margin-top:4px}.slider{margin:10px 0 2px}
+  .rbars{gap:6px}.rtiles{gap:8px;margin:8px 0}.rnote{padding:8px 10px;margin:8px 0}
+  .rapt{gap:10px}.radar{max-width:300px}
+  .rfoot{margin:14px 0 6px}
+}
