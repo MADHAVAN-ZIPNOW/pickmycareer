@@ -142,3 +142,9 @@ html.apage-fit,html.apage-fit body{height:100%;overflow:hidden!important}
 .apage.fit .btn{min-height:46px;font-size:15px;padding:0 18px}.apage.fit .abtns{margin-top:clamp(10px,2vh,22px)}
 .apage.fit .aform{gap:clamp(8px,1.6vh,14px);margin-top:6px}.apage.fit .aform .inp{min-height:44px}
 @media(max-height:900px){.apage.fit .asteps,.apage.fit .alead{display:none}}
+
+.streak{opacity:.5;animation:streak var(--t,1s) linear infinite}@keyframes streak{from{transform:translateY(-140px)}to{transform:translateY(780px)}}
+.glow2{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.shake{animation:shake .12s linear infinite}@keyframes shake{0%{transform:translate(-.7px,0)}50%{transform:translate(.7px,-.6px)}100%{transform:translate(-.7px,.4px)}}
+.flame{animation:flame .11s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}@keyframes flame{from{transform:scaleY(.8) scaleX(.92)}to{transform:scaleY(1.25) scaleX(1.05)}}
+.spark{animation:spark .55s ease-in infinite}@keyframes spark{0%{opacity:.95;transform:translateY(0)}100%{opacity:0;transform:translateY(30px)}}
