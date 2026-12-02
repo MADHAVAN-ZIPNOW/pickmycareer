@@ -155,3 +155,36 @@ html.apage-fit,html.apage-fit body{height:100%;overflow:hidden!important}
 @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .sa-rocket .streak{opacity:.22}
 .rk-img{filter:drop-shadow(0 0 10px rgba(147,197,253,.45)) drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+
+/* ===== phones and small tablets: normal page scrolling, compact bar, roomier cards ===== */
+@media(max-width:900px){
+  html.apage-fit,html.apage-fit body{height:auto!important;overflow-y:auto!important;overflow-x:hidden!important}
+  .apage.fit{height:auto;min-height:100vh;display:block;overflow:visible}
+  .apage.fit .alayout{display:block;padding:0}
+  .apage.fit .amain{max-height:none;overflow:visible;padding:14px 12px 40px}
+  .apage.fit .alead{display:block}
+  .apage.fit .asteps{display:grid;grid-template-columns:1fr 1fr}.apage.fit .asteps small{display:none}
+  .abar{padding:8px 12px}.abar-r{min-width:0}.acount{font-size:13px}
+  .abtn{padding:0 8px;font-size:20px;min-width:44px}.back-t{display:none}
+  .brand-t{font-size:15px;white-space:nowrap}
+  .acard{border-radius:20px}.apage.fit .acard{padding:18px 16px}
+  .aq{min-height:0;margin:14px 0 16px}
+  .aopts button{min-height:54px}
+  .abtns .btn{flex:1 1 100%}
+  .amain.wide{padding:12px 12px 40px}
+}
+@media(max-width:480px){
+  .brand-t{display:none}.abrand img{width:30px;height:auto}
+  .rhero{padding:18px;border-radius:22px}.rhero h1{font-size:28px}.rhero-img{max-width:100%}
+  .rpod{gap:8px}.pod{padding:12px 8px}
+  .rsec{padding:16px;border-radius:20px;margin:12px 0}
+  .rsec-h{gap:10px}.rsec-h>span{width:38px;height:38px;font-size:18px;border-radius:12px}.rsec-h h2{font-size:18px}
+  .rlead{font-size:16px}
+  .rb{grid-template-columns:1fr 40px;gap:2px 8px;font-size:13px}.rb>span{grid-column:1/-1}.rb .bk{grid-column:1}.rb>b{grid-column:2;grid-row:2}
+  .rtile{flex-direction:column;align-items:flex-start}
+  .ccard header{padding:14px}.ccard header b{font-size:17px}.cbody{padding:4px 14px 16px}
+  .evid{padding:10px}.ev-l{padding:8px 10px}
+  .rtable{font-size:13px}.rtable th,.rtable td{padding:8px 6px}
+  .rgrid3,.rgrid2{grid-template-columns:1fr}
+  .rtime{grid-template-columns:1fr}
+}

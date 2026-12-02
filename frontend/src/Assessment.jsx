@@ -82,8 +82,8 @@ export function QuizPage({ onClose, lang, setLang }) {
   return (
     <div className={'apage' + (stage === 'done' ? '' : ' fit')}>
       <header className="abar no-print">
-        <button className="abtn" onClick={onClose}>← {t('முகப்புக்குத் திரும்பு', 'Back to home')}</button>
-        <div className="abrand"><img src="/logo.png" alt="" width="34" height="35" /><b>{t('தொழில் மதிப்பீடு', 'Career Assessment')}</b></div>
+        <button className="abtn" onClick={onClose} aria-label="Back to home">←<span className="back-t"> {t('முகப்புக்குத் திரும்பு', 'Back to home')}</span></button>
+        <div className="abrand"><img src="/logo.png" alt="" width="34" height="35" /><b className="brand-t">{t('தொழில் மதிப்பீடு', 'Career Assessment')}</b></div>
         <div className="abar-r">
           {stage === 'ask' && <span className="acount">{answered}/{qs.length}</span>}
           <button className="alang" onClick={() => setLang(ta ? 'en' : 'ta')} aria-label="Language">{ta ? 'English' : 'தமிழ்'}</button>
