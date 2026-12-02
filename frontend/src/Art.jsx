@@ -52,7 +52,7 @@ export function OrbitPanel() {
         <circle cx={CX} cy={CY} r="30" fill="#fff" />
         <g transform={`translate(${CX - 15} ${CY - 15}) scale(1.25)`} fill="none" stroke="#0F172A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={P.cap} /></g>
         {ring(["laptop", "heart", "bank"], 60, 22)}
-        {ring(['flask', 'wrench', 'pencil', 'chart', 'brief', 'sprout'], 112, 36, true)}
+        {ring(['flask', 'wrench', 'pencil', 'chart', 'brief', 'sprout'], 96, 36, true)}
       </svg>
     </div>
   )
